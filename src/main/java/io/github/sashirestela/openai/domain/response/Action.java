@@ -12,21 +12,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-
 import java.util.List;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = Action.ClickAction.class, name = "click"),
-        @JsonSubTypes.Type(value = Action.DoubleClickAction.class, name = "double_click"),
-        @JsonSubTypes.Type(value = Action.DragAction.class, name = "drag"),
-        @JsonSubTypes.Type(value = Action.KeyPressAction.class, name = "keypress"),
-        @JsonSubTypes.Type(value = Action.MoveAction.class, name = "move"),
-        @JsonSubTypes.Type(value = Action.ScreenshotAction.class, name = "screenshot"),
-        @JsonSubTypes.Type(value = Action.ScrollAction.class, name = "scroll"),
-        @JsonSubTypes.Type(value = Action.TypeAction.class, name = "type"),
-        @JsonSubTypes.Type(value = Action.WaitAction.class, name = "wait"),
-})
+@JsonSubTypes({ @JsonSubTypes.Type(value = Action.ClickAction.class, name = "click"), @JsonSubTypes.Type(value = Action.DoubleClickAction.class, name = "double_click"), @JsonSubTypes.Type(value = Action.DragAction.class, name = "drag"), @JsonSubTypes.Type(value = Action.KeyPressAction.class, name = "keypress"), @JsonSubTypes.Type(value = Action.MoveAction.class, name = "move"), @JsonSubTypes.Type(value = Action.ScreenshotAction.class, name = "screenshot"), @JsonSubTypes.Type(value = Action.ScrollAction.class, name = "scroll"), @JsonSubTypes.Type(value = Action.TypeAction.class, name = "type"), @JsonSubTypes.Type(value = Action.WaitAction.class, name = "wait") })
 @Getter
 @Setter
 public abstract class Action {
@@ -57,9 +46,8 @@ public abstract class Action {
         }
 
         public static ClickAction of(MouseButton button, Integer x, Integer y) {
-            return new ClickAction(button, x, y);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -82,9 +70,8 @@ public abstract class Action {
         }
 
         public static DoubleClickAction of(Integer x, Integer y) {
-            return new DoubleClickAction(x, y);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -103,9 +90,8 @@ public abstract class Action {
         }
 
         public static DragAction of(List<Coord> path) {
-            return new DragAction(path);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -124,9 +110,8 @@ public abstract class Action {
         }
 
         public static KeyPressAction of(List<String> keys) {
-            return new KeyPressAction(keys);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -149,9 +134,8 @@ public abstract class Action {
         }
 
         public static MoveAction of(Integer x, Integer y) {
-            return new MoveAction(x, y);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -165,9 +149,8 @@ public abstract class Action {
         }
 
         public static ScreenshotAction of() {
-            return new ScreenshotAction();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -198,9 +181,8 @@ public abstract class Action {
         }
 
         public static ScrollAction of(Integer scrollX, Integer scrollY, Integer x, Integer y) {
-            return new ScrollAction(scrollX, scrollY, x, y);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -219,9 +201,8 @@ public abstract class Action {
         }
 
         public static TypeAction of(String text) {
-            return new TypeAction(text);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -235,9 +216,8 @@ public abstract class Action {
         }
 
         public static WaitAction of() {
-            return new WaitAction();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -259,59 +239,39 @@ public abstract class Action {
         }
 
         public static Coord of(Integer x, Integer y) {
-            return new Coord(x, y);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public enum ActionType {
 
         @JsonProperty("click")
         CLICK,
-
         @JsonProperty("double_click")
         DOUBLE_CLICK,
-
         @JsonProperty("drag")
         DRAG,
-
         @JsonProperty("keypress")
         KEYPRESS,
-
         @JsonProperty("move")
         MOVE,
-
         @JsonProperty("screenshot")
         SCREENSHOT,
-
         @JsonProperty("scroll")
         SCROLL,
-
         @JsonProperty("type")
         TYPE,
-
         @JsonProperty("wait")
-        WAIT;
-
+        WAIT
     }
 
     public enum MouseButton {
 
         @JsonProperty("left")
-        LEFT,
-
-        @JsonProperty("right")
-        RIGHT,
-
-        @JsonProperty("wheel")
-        WHEEL,
-
-        @JsonProperty("back")
-        BACK,
-
-        @JsonProperty("forward")
-        FORWARD;
-
+        LEFT, @JsonProperty("right")
+        RIGHT, @JsonProperty("wheel")
+        WHEEL, @JsonProperty("back")
+        BACK, @JsonProperty("forward")
+        FORWARD
     }
-
 }

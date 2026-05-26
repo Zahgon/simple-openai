@@ -12,17 +12,10 @@ import io.github.sashirestela.slimvalidator.constraints.Required;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-
 import java.util.List;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = ContentPart.ContentPartImageFile.class, name = "image_file"),
-        @JsonSubTypes.Type(value = ContentPart.ContentPartImageUrl.class, name = "image_url"),
-        @JsonSubTypes.Type(value = ContentPart.ContentPartInputAudio.class, name = "input_audio"),
-        @JsonSubTypes.Type(value = ContentPart.ContentPartRefusal.class, name = "refusal"),
-        @JsonSubTypes.Type(value = ContentPart.ContentPartTextAnnotation.class, name = "text")
-})
+@JsonSubTypes({ @JsonSubTypes.Type(value = ContentPart.ContentPartImageFile.class, name = "image_file"), @JsonSubTypes.Type(value = ContentPart.ContentPartImageUrl.class, name = "image_url"), @JsonSubTypes.Type(value = ContentPart.ContentPartInputAudio.class, name = "input_audio"), @JsonSubTypes.Type(value = ContentPart.ContentPartRefusal.class, name = "refusal"), @JsonSubTypes.Type(value = ContentPart.ContentPartTextAnnotation.class, name = "text") })
 @NoArgsConstructor
 @Getter
 @ToString
@@ -33,20 +26,11 @@ public abstract class ContentPart {
     public enum ContentPartType {
 
         @JsonProperty("text")
-        TEXT,
-
-        @JsonProperty("image_url")
-        IMAGE_URL,
-
-        @JsonProperty("image_file")
-        IMAGE_FILE,
-
-        @JsonProperty("input_audio")
-        INPUT_AUDIO,
-
-        @JsonProperty("refusal")
-        REFUSAL;
-
+        TEXT, @JsonProperty("image_url")
+        IMAGE_URL, @JsonProperty("image_file")
+        IMAGE_FILE, @JsonProperty("input_audio")
+        INPUT_AUDIO, @JsonProperty("refusal")
+        REFUSAL
     }
 
     public abstract static class ChatContentPart extends ContentPart {
@@ -66,9 +50,8 @@ public abstract class ContentPart {
         }
 
         public static ContentPartText of(String text) {
-            return new ContentPartText(text);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -86,7 +69,7 @@ public abstract class ContentPart {
         }
 
         public static ContentPartImageUrl of(ImageUrl imageUrl) {
-            return new ContentPartImageUrl(imageUrl);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @NoArgsConstructor
@@ -106,15 +89,13 @@ public abstract class ContentPart {
             }
 
             public static ImageUrl of(String url, ImageDetail detail) {
-                return new ImageUrl(url, detail);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             public static ImageUrl of(String url) {
-                return new ImageUrl(url, null);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
 
     @NoArgsConstructor
@@ -132,7 +113,7 @@ public abstract class ContentPart {
         }
 
         public static ContentPartInputAudio of(InputAudio inputAudio) {
-            return new ContentPartInputAudio(inputAudio);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @NoArgsConstructor
@@ -153,11 +134,9 @@ public abstract class ContentPart {
             }
 
             public static InputAudio of(String data, InputAudioFormat format) {
-                return new InputAudio(data, format);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
 
     @NoArgsConstructor
@@ -174,9 +153,8 @@ public abstract class ContentPart {
         }
 
         public static ContentPartRefusal of(String refusal) {
-            return new ContentPartRefusal(refusal);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -194,7 +172,7 @@ public abstract class ContentPart {
         }
 
         public static ContentPartImageFile of(ImageFile imageFile) {
-            return new ContentPartImageFile(imageFile);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @NoArgsConstructor
@@ -215,15 +193,13 @@ public abstract class ContentPart {
             }
 
             public static ImageFile of(String fileId, ImageDetail detail) {
-                return new ImageFile(fileId, detail);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             public static ImageFile of(String fileId) {
-                return new ImageFile(fileId, null);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
 
     @NoArgsConstructor
@@ -240,10 +216,8 @@ public abstract class ContentPart {
         public static class TextAnnotation {
 
             private String value;
+
             private List<FileAnnotation> annotations;
-
         }
-
     }
-
 }

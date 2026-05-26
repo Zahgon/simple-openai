@@ -16,7 +16,6 @@ public class RealtimeTranscriptionSessionToken extends RealtimeTranscriptionSess
     private Secret clientSecret;
 
     public Secret getClientSecretAtResponse() {
-        return clientSecret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

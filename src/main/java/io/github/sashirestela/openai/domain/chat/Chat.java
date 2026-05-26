@@ -10,7 +10,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-
 import java.util.List;
 
 @NoArgsConstructor
@@ -20,20 +19,27 @@ import java.util.List;
 public class Chat {
 
     private String id;
+
     private String object;
+
     private Long created;
+
     private String model;
+
     private ServiceTier serviceTier;
+
     private String systemFingerprint;
+
     private List<Choice> choices;
+
     private Usage usage;
 
     public ResponseMessage firstMessage() {
-        return getChoices().get(0).getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String firstContent() {
-        return firstMessage().getContent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NoArgsConstructor
@@ -59,6 +65,7 @@ public class Chat {
         public static class LogprobInfo {
 
             private List<TokenLogprob> content;
+
             private List<TokenLogprob> refusal;
 
             @NoArgsConstructor
@@ -68,10 +75,12 @@ public class Chat {
             public static class TokenLogprob {
 
                 private String token;
-                private Double logprob;
-                private List<Integer> bytes;
-                private List<TopLogprob> topLogprobs;
 
+                private Double logprob;
+
+                private List<Integer> bytes;
+
+                private List<TopLogprob> topLogprobs;
             }
 
             @NoArgsConstructor
@@ -81,13 +90,11 @@ public class Chat {
             public static class TopLogprob {
 
                 private String token;
+
                 private Double logprob;
+
                 private List<Integer> bytes;
-
             }
-
         }
-
     }
-
 }

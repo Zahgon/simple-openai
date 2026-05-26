@@ -18,22 +18,16 @@ public interface ResponseToolChoice {
 
         @JsonProperty("file_search")
         FILE_SEARCH,
-
         @JsonProperty("web_search_preview")
         WEB_SEARCH_PREVIEW,
-
         @JsonProperty("computer_use_preview")
         COMPUTER_USE_PREVIEW,
-
         @JsonProperty("code_interpreter")
         CODE_INTERPRETER,
-
         @JsonProperty("image_generation")
         IMAGE_GENERATION,
-
         @JsonProperty("mcp")
-        MCP;
-
+        MCP
     }
 
     @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -45,13 +39,16 @@ public interface ResponseToolChoice {
     class HostedTool {
 
         public static final HostedTool FILE_SEARCH = new HostedTool(HostedToolType.FILE_SEARCH);
+
         public static final HostedTool WEB_SEARCH_PREVIEW = new HostedTool(HostedToolType.WEB_SEARCH_PREVIEW);
+
         public static final HostedTool COMPUTER_USE_PREVIEW = new HostedTool(HostedToolType.COMPUTER_USE_PREVIEW);
+
         public static final HostedTool CODE_INTERPRETER = new HostedTool(HostedToolType.CODE_INTERPRETER);
+
         public static final HostedTool IMAGE_GENERATION = new HostedTool(HostedToolType.IMAGE_GENERATION);
 
         private HostedToolType type;
-
     }
 
     @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -69,9 +66,8 @@ public interface ResponseToolChoice {
         private ResponseTool.ResponseToolType type;
 
         public static FunctionTool of(String name) {
-            return new FunctionTool(name, ResponseTool.ResponseToolType.FUNCTION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -91,13 +87,11 @@ public interface ResponseToolChoice {
         private HostedToolType type;
 
         public static MCPTool of(String serverLabel) {
-            return new MCPTool(serverLabel, null, HostedToolType.MCP);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static MCPTool of(String serverLabel, String name) {
-            return new MCPTool(serverLabel, name, HostedToolType.MCP);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

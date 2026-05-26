@@ -27,7 +27,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.Singular;
 import lombok.ToString;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,16 +34,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = ResponseTool.FileSearchResponseTool.class, name = "file_search"),
-        @JsonSubTypes.Type(value = ResponseTool.FunctionResponseTool.class, name = "function"),
-        @JsonSubTypes.Type(value = ResponseTool.ComputerResponseTool.class, name = "computer_use_preview"),
-        @JsonSubTypes.Type(value = ResponseTool.WebSearchResponseTool.class, name = "web_search_preview"),
-        @JsonSubTypes.Type(value = ResponseTool.McpResponseTool.class, name = "mcp"),
-        @JsonSubTypes.Type(value = ResponseTool.CodeInterpreterResponseTool.class, name = "code_interpreter"),
-        @JsonSubTypes.Type(value = ResponseTool.ImageGenerationResponseTool.class, name = "image_generation"),
-        @JsonSubTypes.Type(value = ResponseTool.LocalShellResponseTool.class, name = "local_shell"),
-})
+@JsonSubTypes({ @JsonSubTypes.Type(value = ResponseTool.FileSearchResponseTool.class, name = "file_search"), @JsonSubTypes.Type(value = ResponseTool.FunctionResponseTool.class, name = "function"), @JsonSubTypes.Type(value = ResponseTool.ComputerResponseTool.class, name = "computer_use_preview"), @JsonSubTypes.Type(value = ResponseTool.WebSearchResponseTool.class, name = "web_search_preview"), @JsonSubTypes.Type(value = ResponseTool.McpResponseTool.class, name = "mcp"), @JsonSubTypes.Type(value = ResponseTool.CodeInterpreterResponseTool.class, name = "code_interpreter"), @JsonSubTypes.Type(value = ResponseTool.ImageGenerationResponseTool.class, name = "image_generation"), @JsonSubTypes.Type(value = ResponseTool.LocalShellResponseTool.class, name = "local_shell") })
 @Getter
 @Setter
 public abstract class ResponseTool {
@@ -70,8 +60,7 @@ public abstract class ResponseTool {
         private RankingOption rankingOptions;
 
         @Builder
-        public FileSearchResponseTool(List<String> vectorStoreIds, Filter filters, Integer maxNumResults,
-                RankingOption rankingOptions) {
+        public FileSearchResponseTool(List<String> vectorStoreIds, Filter filters, Integer maxNumResults, RankingOption rankingOptions) {
             this.vectorStoreIds = vectorStoreIds;
             this.filters = filters;
             this.maxNumResults = maxNumResults;
@@ -80,9 +69,8 @@ public abstract class ResponseTool {
         }
 
         public static FileSearchResponseTool of(List<String> vectorStoreIds) {
-            return FileSearchResponseTool.builder().vectorStoreIds(vectorStoreIds).build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @AllArgsConstructor
@@ -105,21 +93,12 @@ public abstract class ResponseTool {
         private String description;
 
         public static FunctionResponseTool function(FunctionDef funcDef) {
-            var funcTool = new FunctionResponseTool(
-                    funcDef.getName(),
-                    funcDef.getSchemaConverter().convert(funcDef.getFunctionalClass()),
-                    funcDef.getStrict(),
-                    funcDef.getDescription());
-            funcTool.setType(ResponseToolType.FUNCTION);
-            return funcTool;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static List<FunctionResponseTool> functions(List<FunctionDef> funcDefList) {
-            return funcDefList.stream()
-                    .map(FunctionResponseTool::function)
-                    .collect(Collectors.toList());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -145,7 +124,6 @@ public abstract class ResponseTool {
             this.environment = environment;
             this.type = ResponseToolType.COMPUTER_USE_PREVIEW;
         }
-
     }
 
     @NoArgsConstructor
@@ -167,9 +145,8 @@ public abstract class ResponseTool {
         }
 
         public static WebSearchResponseTool of() {
-            return WebSearchResponseTool.builder().build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -199,8 +176,7 @@ public abstract class ResponseTool {
         private String serverDescription;
 
         @Builder
-        public McpResponseTool(String serverLabel, String serverUrl, Object allowedTools, Map<String, String> headers,
-                Object requireApproval, String serverDescription) {
+        public McpResponseTool(String serverLabel, String serverUrl, Object allowedTools, Map<String, String> headers, Object requireApproval, String serverDescription) {
             this.serverLabel = serverLabel;
             this.serverUrl = serverUrl;
             this.allowedTools = allowedTools;
@@ -209,7 +185,6 @@ public abstract class ResponseTool {
             this.serverDescription = serverDescription;
             this.type = ResponseToolType.MCP;
         }
-
     }
 
     @NoArgsConstructor
@@ -230,9 +205,8 @@ public abstract class ResponseTool {
         }
 
         public static CodeInterpreterResponseTool of(Object container) {
-            return new CodeInterpreterResponseTool(container);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -243,19 +217,25 @@ public abstract class ResponseTool {
     public static class ImageGenerationResponseTool extends ResponseTool {
 
         private ImageBackground background;
+
         private ImageMask inputImageMask;
+
         private String model;
+
         private String moderation;
+
         private Integer outputCompression;
+
         private ImageFormat outputFormat;
+
         private Integer partialImages;
+
         private ImageQuality quality;
+
         private String size;
 
         @Builder
-        public ImageGenerationResponseTool(ImageBackground background, ImageMask inputImageMask, String model,
-                String moderation, Integer outputCompression, ImageFormat outputFormat, Integer partialImages,
-                ImageQuality quality, String size) {
+        public ImageGenerationResponseTool(ImageBackground background, ImageMask inputImageMask, String model, String moderation, Integer outputCompression, ImageFormat outputFormat, Integer partialImages, ImageQuality quality, String size) {
             this.background = background;
             this.inputImageMask = inputImageMask;
             this.model = model;
@@ -267,7 +247,6 @@ public abstract class ResponseTool {
             this.size = size;
             this.type = ResponseToolType.IMAGE_GENERATION;
         }
-
     }
 
     @NoArgsConstructor
@@ -278,11 +257,8 @@ public abstract class ResponseTool {
     public static class LocalShellResponseTool extends ResponseTool {
 
         public static LocalShellResponseTool of() {
-            var localShellTool = new LocalShellResponseTool();
-            localShellTool.setType(ResponseToolType.LOCAL_SHELL);
-            return localShellTool;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static interface Filter {
@@ -305,7 +281,6 @@ public abstract class ResponseTool {
             @Required
             @ObjectType(baseClass = { String.class, Double.class, Boolean.class })
             private Object value;
-
         }
 
         @Builder
@@ -324,9 +299,7 @@ public abstract class ResponseTool {
 
             @Required
             private LogicalOperator type;
-
         }
-
     }
 
     @NoArgsConstructor
@@ -337,9 +310,13 @@ public abstract class ResponseTool {
     public static class Location {
 
         private String type;
+
         private String city;
+
         private String country;
+
         private String region;
+
         private String timezone;
 
         @Builder
@@ -350,7 +327,6 @@ public abstract class ResponseTool {
             this.region = region;
             this.timezone = timezone;
         }
-
     }
 
     @NoArgsConstructor
@@ -367,9 +343,8 @@ public abstract class ResponseTool {
         }
 
         public static McpListTools of(List<String> toolNames) {
-            return new McpListTools(toolNames);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -380,6 +355,7 @@ public abstract class ResponseTool {
     public static class McpToolApprovalFilter {
 
         private McpListTools always;
+
         private McpListTools never;
 
         @Builder
@@ -387,7 +363,6 @@ public abstract class ResponseTool {
             this.always = always;
             this.never = never;
         }
-
     }
 
     @NoArgsConstructor
@@ -398,6 +373,7 @@ public abstract class ResponseTool {
     public static class ContainerAuto {
 
         private String type;
+
         private List<String> fileIds;
 
         private ContainerAuto(List<String> fileIds) {
@@ -406,13 +382,12 @@ public abstract class ResponseTool {
         }
 
         public static ContainerAuto of(List<String> fileIds) {
-            return new ContainerAuto(fileIds);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ContainerAuto of() {
-            return new ContainerAuto(null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -425,223 +400,123 @@ public abstract class ResponseTool {
     public static class ImageMask {
 
         private String fileId;
-        private String imageUrl;
 
+        private String imageUrl;
     }
 
     public enum ResponseToolType {
 
         @JsonProperty("file_search")
         FILE_SEARCH,
-
         @JsonProperty("function")
         FUNCTION,
-
         @JsonProperty("computer_use_preview")
         COMPUTER_USE_PREVIEW,
-
         @JsonProperty("web_search_preview")
         WEB_SEARCH_PREVIEW,
-
         @JsonProperty("mcp")
         MCP,
-
         @JsonProperty("code_interpreter")
         CODE_INTERPRETER,
-
         @JsonProperty("image_generation")
         IMAGE_GENERATION,
-
         @JsonProperty("local_shell")
-        LOCAL_SHELL;
-
+        LOCAL_SHELL
     }
 
     public enum ComparisonOperator {
 
         @JsonProperty("eq")
         EQ,
-
         @JsonProperty("ne")
         NE,
-
         @JsonProperty("gt")
         GT,
-
         @JsonProperty("gte")
         GTE,
-
         @JsonProperty("lt")
         LT,
-
         @JsonProperty("lte")
-        LTE;
-
+        LTE
     }
 
     public enum LogicalOperator {
 
         @JsonProperty("and")
-        AND,
-
-        @JsonProperty("or")
-        OR;
-
+        AND, @JsonProperty("or")
+        OR
     }
 
     public enum Environment {
 
         @JsonProperty("mac")
-        MAC,
-
-        @JsonProperty("windows")
-        WINDOWS,
-
-        @JsonProperty("ubuntu")
-        UBUNTU,
-
-        @JsonProperty("browser")
-        BROWSER;
-
+        MAC, @JsonProperty("windows")
+        WINDOWS, @JsonProperty("ubuntu")
+        UBUNTU, @JsonProperty("browser")
+        BROWSER
     }
 
     public enum ContextSize {
 
         @JsonProperty("low")
-        LOW,
-
-        @JsonProperty("medium")
-        MEDIUM,
-
-        @JsonProperty("high")
-        HIGH;
-
+        LOW, @JsonProperty("medium")
+        MEDIUM, @JsonProperty("high")
+        HIGH
     }
 
     public enum McpToolApprovalSetting {
 
         @JsonProperty("always")
-        ALWAYS,
-
-        @JsonProperty("never")
-        NEVER;
-
+        ALWAYS, @JsonProperty("never")
+        NEVER
     }
 
     public enum ImageBackground {
 
         @JsonProperty("transparent")
-        TRANSPARENT,
-
-        @JsonProperty("opaque")
-        OPAQUE,
-
-        @JsonProperty("auto")
-        AUTO;
-
+        TRANSPARENT, @JsonProperty("opaque")
+        OPAQUE, @JsonProperty("auto")
+        AUTO
     }
 
     public enum ImageFormat {
 
         @JsonProperty("png")
-        PNG,
-
-        @JsonProperty("webp")
-        WEBP,
-
-        @JsonProperty("jpeg")
-        JPEG;
-
+        PNG, @JsonProperty("webp")
+        WEBP, @JsonProperty("jpeg")
+        JPEG
     }
 
     public enum ImageQuality {
 
         @JsonProperty("low")
-        LOW,
-
-        @JsonProperty("medium")
-        MEDIUM,
-
-        @JsonProperty("high")
-        HIGH,
-
-        @JsonProperty("auto")
-        AUTO;
-
+        LOW, @JsonProperty("medium")
+        MEDIUM, @JsonProperty("high")
+        HIGH, @JsonProperty("auto")
+        AUTO
     }
 
     public static class AllowedToolsDeserializer extends JsonDeserializer<Object> {
 
         @Override
         public Object deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-            JsonNode node = p.getCodec().readTree(p);
-            ObjectMapper mapper = (ObjectMapper) p.getCodec();
-
-            if (node.isArray()) {
-                List<String> toolNames = new ArrayList<>();
-                for (JsonNode element : node) {
-                    if (element.isTextual()) {
-                        toolNames.add(element.asText());
-                    }
-                }
-                return toolNames;
-            } else if (node.isObject() && node.has("tool_names")) {
-                return mapper.treeToValue(node, ResponseTool.McpListTools.class);
-            } else {
-                throw new IOException(
-                        "Unable to deserialize allowedTools: expected array of strings or McpListTools object");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class RequireApprovalDeserializer extends JsonDeserializer<Object> {
 
         @Override
         public Object deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-            JsonNode node = p.getCodec().readTree(p);
-            ObjectMapper mapper = (ObjectMapper) p.getCodec();
-
-            if (node.isTextual()) {
-                String value = node.asText();
-                try {
-                    return ResponseTool.McpToolApprovalSetting.valueOf(value.toUpperCase());
-                } catch (IllegalArgumentException e) {
-                    throw new IOException("Invalid McpToolApprovalSetting value: " + value, e);
-                }
-            } else if (node.isObject() && (node.has("always") || node.has("never"))) {
-                return mapper.treeToValue(node, ResponseTool.McpToolApprovalFilter.class);
-            } else {
-                throw new IOException(
-                        "Unable to deserialize requireApproval: expected string (enum) or McpToolApprovalFilter object");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class ContainerDeserializer extends JsonDeserializer<Object> {
 
         @Override
         public Object deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-            JsonToken token = p.getCurrentToken();
-
-            if (token == JsonToken.VALUE_STRING) {
-                return p.getValueAsString();
-            } else if (token == JsonToken.START_OBJECT) {
-                JsonNode node = p.getCodec().readTree(p);
-                ObjectMapper mapper = (ObjectMapper) p.getCodec();
-
-                if (node.has("type") && "auto".equals(node.get("type").asText())) {
-                    return mapper.treeToValue(node, ResponseTool.ContainerAuto.class);
-                } else {
-                    throw new IOException(
-                            "Invalid object for container field: expected ContainerAuto with type 'auto'");
-                }
-            } else {
-                throw new IOException("Unable to deserialize container: expected string or ContainerAuto object");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

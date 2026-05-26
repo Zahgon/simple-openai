@@ -21,7 +21,6 @@ import lombok.NoArgsConstructor;
 import lombok.Singular;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
-
 import java.util.List;
 import java.util.Map;
 
@@ -82,86 +81,57 @@ public class RealtimeSession {
 
         @JsonProperty("alloy")
         ALLOY,
-
         @JsonProperty("ash")
         ASH,
-
         @JsonProperty("ballad")
         BALLAD,
-
         @JsonProperty("coral")
         CORAL,
-
         @JsonProperty("echo")
         ECHO,
-
         @JsonProperty("fable")
         FABLE,
-
         @JsonProperty("onyx")
         ONYX,
-
         @JsonProperty("nova")
         NOVA,
-
         @JsonProperty("sage")
         SAGE,
-
         @JsonProperty("shimmer")
         SHIMMER,
-
         @JsonProperty("verse")
-        VERSE;
-
+        VERSE
     }
 
     public enum AudioFormatRealtime {
 
         @JsonProperty("pcm16")
-        PCM16,
-
-        @JsonProperty("g711_ulaw")
-        G711_ULAW,
-
-        @JsonProperty("g711_alaw")
-        G711_ALAW;
-
+        PCM16, @JsonProperty("g711_ulaw")
+        G711_ULAW, @JsonProperty("g711_alaw")
+        G711_ALAW
     }
 
     public enum NoiseReductionType {
 
         @JsonProperty("near_field")
-        NEAR_FIELD,
-
-        @JsonProperty("far_field")
-        FAR_FIELD;
-
+        NEAR_FIELD, @JsonProperty("far_field")
+        FAR_FIELD
     }
 
     public enum TurnDetectionType {
 
         @JsonProperty("server_vad")
-        SERVER_VAD,
-
-        @JsonProperty("semantic_vad")
-        SEMANTIC_VAD;
-
+        SERVER_VAD, @JsonProperty("semantic_vad")
+        SEMANTIC_VAD
     }
 
     public enum EagernessType {
 
         @JsonProperty("low")
-        LOW,
-
-        @JsonProperty("medium")
-        MEDIUM,
-
-        @JsonProperty("high")
-        HIGH,
-
-        @JsonProperty("auto")
-        AUTO;
-
+        LOW, @JsonProperty("medium")
+        MEDIUM, @JsonProperty("high")
+        HIGH, @JsonProperty("auto")
+        AUTO
     }
 
     @Getter
@@ -181,9 +151,8 @@ public class RealtimeSession {
         private String prompt;
 
         public static InputAudioTranscription of(String model) {
-            return InputAudioTranscription.builder().model(model).build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -209,7 +178,6 @@ public class RealtimeSession {
         private Boolean createReponse;
 
         private Boolean interruptResponse;
-
     }
 
     @Getter
@@ -221,18 +189,16 @@ public class RealtimeSession {
     public static class ToolRealtime {
 
         private ToolType type;
+
         private String name;
+
         private String description;
+
         private JsonNode parameters;
 
         public static ToolRealtime of(FunctionDef function) {
-            return new ToolRealtime(
-                    ToolType.FUNCTION,
-                    function.getName(),
-                    function.getDescription(),
-                    function.getSchemaConverter().convert(function.getFunctionalClass()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -246,9 +212,8 @@ public class RealtimeSession {
         private NoiseReductionType type;
 
         public static InputAudioNoiseReduction of(NoiseReductionType type) {
-            return new InputAudioNoiseReduction(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -262,7 +227,7 @@ public class RealtimeSession {
         private Expiration expiresAfter;
 
         public static SecretConfig of(Integer seconds) {
-            return new SecretConfig(new Expiration(seconds));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Getter
@@ -278,9 +243,7 @@ public class RealtimeSession {
                 this.anchor = "created_at";
                 this.seconds = seconds;
             }
-
         }
-
     }
 
     @Getter
@@ -295,7 +258,5 @@ public class RealtimeSession {
         private String groupId;
 
         private Map<String, Object> metadata;
-
     }
-
 }

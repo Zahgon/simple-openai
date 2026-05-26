@@ -16,7 +16,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-
 import java.util.List;
 
 @Getter
@@ -28,20 +27,11 @@ public abstract class ChatMessage {
     public enum ChatRole {
 
         @JsonProperty("developer")
-        DEVELOPER,
-
-        @JsonProperty("system")
-        SYSTEM,
-
-        @JsonProperty("user")
-        USER,
-
-        @JsonProperty("assistant")
-        ASSISTANT,
-
-        @JsonProperty("tool")
-        TOOL;
-
+        DEVELOPER, @JsonProperty("system")
+        SYSTEM, @JsonProperty("user")
+        USER, @JsonProperty("assistant")
+        ASSISTANT, @JsonProperty("tool")
+        TOOL
     }
 
     @Getter
@@ -62,13 +52,12 @@ public abstract class ChatMessage {
         }
 
         public static DeveloperMessage of(String content, String name) {
-            return new DeveloperMessage(content, name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static DeveloperMessage of(String content) {
-            return new DeveloperMessage(content, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -89,13 +78,12 @@ public abstract class ChatMessage {
         }
 
         public static SystemMessage of(String content, String name) {
-            return new SystemMessage(content, name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static SystemMessage of(String content) {
-            return new SystemMessage(content, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -118,13 +106,12 @@ public abstract class ChatMessage {
         }
 
         public static UserMessage of(Object content, String name) {
-            return new UserMessage(content, name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static UserMessage of(Object content) {
-            return new UserMessage(content, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -166,17 +153,15 @@ public abstract class ChatMessage {
             public Audio(String id) {
                 this.id = id;
             }
-
         }
 
         public static AssistantMessage of(String content) {
-            return AssistantMessage.builder().content(content).build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static AssistantMessage of(List<ToolCall> toolCalls) {
-            return AssistantMessage.builder().toolCalls(toolCalls).build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -198,9 +183,8 @@ public abstract class ChatMessage {
         }
 
         public static ToolMessage of(String content, String toolCallId) {
-            return new ToolMessage(content, toolCallId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -210,10 +194,15 @@ public abstract class ChatMessage {
     public static class ResponseMessage extends ChatMessage {
 
         private String content;
+
         private String reasoningContent;
+
         private List<ToolCall> toolCalls;
+
         private String refusal;
+
         private AudioResponse audio;
+
         private List<Annotation> annotations;
 
         @NoArgsConstructor
@@ -223,10 +212,12 @@ public abstract class ChatMessage {
         public static class AudioResponse {
 
             private String id;
-            private Integer expiresAt;
-            private String data;
-            private String transcript;
 
+            private Integer expiresAt;
+
+            private String data;
+
+            private String transcript;
         }
 
         @NoArgsConstructor
@@ -236,8 +227,8 @@ public abstract class ChatMessage {
         public static class Annotation {
 
             private String type;
-            private UrlCitation urlCitation;
 
+            private UrlCitation urlCitation;
         }
 
         @NoArgsConstructor
@@ -247,12 +238,12 @@ public abstract class ChatMessage {
         public static class UrlCitation {
 
             private Integer endIndex;
+
             private Integer startIndex;
+
             private String title;
+
             private String url;
-
         }
-
     }
-
 }

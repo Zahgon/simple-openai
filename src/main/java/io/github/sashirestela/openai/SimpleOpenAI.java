@@ -27,7 +27,6 @@ import io.github.sashirestela.openai.support.Constant;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.experimental.SuperBuilder;
-
 import java.net.http.HttpClient;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,22 +35,7 @@ import java.util.Optional;
 /**
  * The standard OpenAI implementation which implements the full services.
  */
-public class SimpleOpenAI extends OpenAIProvider implements
-        AssistantServices,
-        AudioServices,
-        BatchServices,
-        ChatCompletionServices,
-        CompletionServices,
-        EmbeddingServices,
-        FileServices,
-        FineTunningServices,
-        ImageServices,
-        ModelServices,
-        ModerationServices,
-        RealtimeServices,
-        SessionServices,
-        UploadServices,
-        ResponseServices {
+public class SimpleOpenAI extends OpenAIProvider implements AssistantServices, AudioServices, BatchServices, ChatCompletionServices, CompletionServices, EmbeddingServices, FileServices, FineTunningServices, ImageServices, ModelServices, ModerationServices, RealtimeServices, SessionServices, UploadServices, ResponseServices {
 
     /**
      * Constructor used to generate a builder.
@@ -70,150 +54,132 @@ public class SimpleOpenAI extends OpenAIProvider implements
      * @param realtimeConfig Configuration for websocket Realtime API. Optional.
      */
     @Builder
-    public SimpleOpenAI(@NonNull String apiKey, String organizationId, String projectId, String baseUrl,
-            HttpClient httpClient, HttpClientAdapter clientAdapter, RetryConfig retryConfig,
-            ObjectMapper objectMapper, RealtimeConfig realtimeConfig) {
-        super(StandardConfigurator.builder()
-                .apiKey(apiKey)
-                .organizationId(organizationId)
-                .projectId(projectId)
-                .baseUrl(baseUrl)
-                .httpClient(httpClient)
-                .clientAdapter(clientAdapter)
-                .retryConfig(retryConfig)
-                .objectMapper(objectMapper)
-                .realtimeConfig(realtimeConfig)
-                .build());
+    public SimpleOpenAI(@NonNull String apiKey, String organizationId, String projectId, String baseUrl, HttpClient httpClient, HttpClientAdapter clientAdapter, RetryConfig retryConfig, ObjectMapper objectMapper, RealtimeConfig realtimeConfig) {
+        super(StandardConfigurator.builder().apiKey(apiKey).organizationId(organizationId).projectId(projectId).baseUrl(baseUrl).httpClient(httpClient).clientAdapter(clientAdapter).retryConfig(retryConfig).objectMapper(objectMapper).realtimeConfig(realtimeConfig).build());
     }
 
     @Override
     public OpenAI.Audios audios() {
-        return getOrCreateService(OpenAI.Audios.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Batches batches() {
-        return getOrCreateService(OpenAI.Batches.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.ChatCompletions chatCompletions() {
-        return getOrCreateService(OpenAI.ChatCompletions.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Completions completions() {
-        return getOrCreateService(OpenAI.Completions.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Embeddings embeddings() {
-        return getOrCreateService(OpenAI.Embeddings.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Files files() {
-        return getOrCreateService(OpenAI.Files.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.FineTunings fineTunings() {
-        return getOrCreateService(OpenAI.FineTunings.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Images images() {
-        return getOrCreateService(OpenAI.Images.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Models models() {
-        return getOrCreateService(OpenAI.Models.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Moderations moderations() {
-        return getOrCreateService(OpenAI.Moderations.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Uploads uploads() {
-        return getOrCreateService(OpenAI.Uploads.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.SessionTokens sessionTokens() {
-        return getOrCreateService(OpenAI.SessionTokens.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Responses responses() {
-        return getOrCreateService(OpenAI.Responses.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAIBeta2.Assistants assistants() {
-        return getOrCreateService(OpenAIBeta2.Assistants.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAIBeta2.Threads threads() {
-        return getOrCreateService(OpenAIBeta2.Threads.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAIBeta2.ThreadMessages threadMessages() {
-        return getOrCreateService(OpenAIBeta2.ThreadMessages.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAIBeta2.ThreadRuns threadRuns() {
-        return getOrCreateService(OpenAIBeta2.ThreadRuns.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAIBeta2.ThreadRunSteps threadRunSteps() {
-        return getOrCreateService(OpenAIBeta2.ThreadRunSteps.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAIBeta2.VectorStores vectorStores() {
-        return getOrCreateService(OpenAIBeta2.VectorStores.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAIBeta2.VectorStoreFiles vectorStoreFiles() {
-        return getOrCreateService(OpenAIBeta2.VectorStoreFiles.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAIBeta2.VectorStoreFileBatches vectorStoreFileBatches() {
-        return getOrCreateService(OpenAIBeta2.VectorStoreFileBatches.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAIRealtime realtime() {
-        return this.realtime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuperBuilder
     static class StandardConfigurator extends OpenAIConfigurator {
 
         private String organizationId;
+
         private String projectId;
+
         private RealtimeConfig realtimeConfig;
 
         @Override
         public ClientConfig buildConfig() {
-            return ClientConfig.builder()
-                    .baseUrl(Optional.ofNullable(baseUrl).orElse(Constant.OPENAI_BASE_URL))
-                    .headers(makeHeaders())
-                    .httpClient(httpClient)
-                    .clientAdapter(clientAdapter)
-                    .retryConfig(retryConfig)
-                    .objectMapper(objectMapper)
-                    .realtimeConfig(makeRealtimeConfig())
-                    .build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Map<String, String> makeHeaders() {
@@ -240,16 +206,7 @@ public class SimpleOpenAI extends OpenAIProvider implements
             headers.put(Constant.OPENAI_BETA_HEADER, Constant.OPENAI_REALTIME_VERSION);
             var queryParams = new HashMap<String, String>();
             queryParams.put(Constant.OPENAI_REALTIME_MODEL_NAME, realtimeConfig.getModel());
-            return RealtimeConfig.builder()
-                    .endpointUrl(
-                            Optional.ofNullable(realtimeConfig.getEndpointUrl())
-                                    .orElse(Constant.OPENAI_WS_ENDPOINT_URL))
-                    .headers(headers)
-                    .queryParams(queryParams)
-                    .webSocketAdapter(realtimeConfig.getWebSocketAdapter())
-                    .build();
+            return RealtimeConfig.builder().endpointUrl(Optional.ofNullable(realtimeConfig.getEndpointUrl()).orElse(Constant.OPENAI_WS_ENDPOINT_URL)).headers(headers).queryParams(queryParams).webSocketAdapter(realtimeConfig.getWebSocketAdapter()).build();
         }
-
     }
-
 }

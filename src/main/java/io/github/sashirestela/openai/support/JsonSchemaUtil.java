@@ -13,7 +13,6 @@ public class JsonSchemaUtil {
     }
 
     public static JsonNode classToJsonSchema(Class<?> clazz) {
-        return defaultConverter.convert(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

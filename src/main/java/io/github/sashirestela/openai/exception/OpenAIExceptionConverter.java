@@ -16,45 +16,16 @@ import io.github.sashirestela.openai.exception.OpenAIResponseInfo.OpenAIErrorRes
 public class OpenAIExceptionConverter extends ExceptionConverter {
 
     public static void rethrow(Throwable e) {
-        throw new OpenAIExceptionConverter().convert(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RuntimeException convertHttpException(ResponseInfo responseInfo) {
-        var openAIResponseInfo = mapResponseInfo(responseInfo);
-        var status = openAIResponseInfo.getStatus();
-        switch (status) {
-            case 400:
-                return new BadRequestException(openAIResponseInfo);
-            case 401:
-                return new AuthenticationException(openAIResponseInfo);
-            case 403:
-                return new PermissionDeniedException(openAIResponseInfo);
-            case 404:
-                return new NotFoundException(openAIResponseInfo);
-            case 422:
-                return new UnprocessableEntityException(openAIResponseInfo);
-            case 429:
-                return new RateLimitException(openAIResponseInfo);
-            default:
-                if (status >= 500) {
-                    return new InternalServerException(openAIResponseInfo);
-                } else {
-                    return new UnexpectedStatusCodeException(openAIResponseInfo);
-                }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private OpenAIResponseInfo mapResponseInfo(ResponseInfo responseInfo) {
         var requestInfo = responseInfo.getRequest();
-        return OpenAIResponseInfo.builder()
-                .status(responseInfo.getStatusCode())
-                .errorResponse(JsonUtil.jsonToObject(responseInfo.getData(), OpenAIErrorResponse.class))
-                .httpMethod(requestInfo.getHttpMethod())
-                .url(requestInfo.getUrl())
-                .responseHeaders(responseInfo.getHeaders())
-                .requestHeaders(requestInfo.getHeaders())
-                .build();
+        return OpenAIResponseInfo.builder().status(responseInfo.getStatusCode()).errorResponse(JsonUtil.jsonToObject(responseInfo.getData(), OpenAIErrorResponse.class)).httpMethod(requestInfo.getHttpMethod()).url(requestInfo.getUrl()).responseHeaders(responseInfo.getHeaders()).requestHeaders(requestInfo.getHeaders()).build();
     }
-
 }

@@ -29,23 +29,19 @@ public class ChunkingStrategy {
     }
 
     public static ChunkingStrategy autoType() {
-        return new ChunkingStrategy(ChunkingStrategyType.AUTO, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ChunkingStrategy staticType(StaticChunking staticChunking) {
-        return new ChunkingStrategy(ChunkingStrategyType.STATIC, staticChunking);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum ChunkingStrategyType {
 
         @JsonProperty("auto")
-        AUTO,
-
-        @JsonProperty("static")
-        STATIC,
-
-        @JsonProperty("other")
-        OTHER;
+        AUTO, @JsonProperty("static")
+        STATIC, @JsonProperty("other")
+        OTHER
     }
 
     @AllArgsConstructor
@@ -63,7 +59,5 @@ public class ChunkingStrategy {
         @Required
         @Range(max = 2_048)
         private Integer chunkOverlapTokens;
-
     }
-
 }

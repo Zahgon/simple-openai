@@ -24,17 +24,6 @@ public class FunctionDef {
     private SchemaConverter schemaConverter = JsonSchemaUtil.defaultConverter;
 
     public static FunctionDef of(Class<? extends Functional> functionalClass) {
-        var name = functionalClass.getSimpleName();
-        var description = functionalClass.isAnnotationPresent(JsonClassDescription.class)
-                ? functionalClass.getAnnotation(JsonClassDescription.class).value()
-                : "";
-        var strict = Boolean.TRUE;
-        return FunctionDef.builder()
-                .name(name)
-                .description(description)
-                .functionalClass(functionalClass)
-                .strict(strict)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

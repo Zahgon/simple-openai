@@ -25,19 +25,19 @@ public class AssistantTool extends Tool {
     }
 
     public static AssistantTool codeInterpreter() {
-        return new AssistantTool(ToolType.CODE_INTERPRETER, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static AssistantTool fileSearch() {
-        return new AssistantTool(ToolType.FILE_SEARCH, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static AssistantTool fileSearch(Integer maxNumResults) {
-        return new AssistantTool(ToolType.FILE_SEARCH, new FileSearch(maxNumResults));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static AssistantTool fileSearch(Integer maxNumResults, RankingOption rankingOptions) {
-        return new AssistantTool(ToolType.FILE_SEARCH, new FileSearch(maxNumResults, rankingOptions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NoArgsConstructor
@@ -60,7 +60,5 @@ public class AssistantTool extends Tool {
             this.maxNumResults = maxNumResults;
             this.rankingOptions = rankingOptions;
         }
-
     }
-
 }

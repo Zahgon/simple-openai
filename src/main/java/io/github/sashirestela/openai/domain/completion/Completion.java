@@ -7,7 +7,6 @@ import io.github.sashirestela.openai.common.Usage;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-
 import java.util.List;
 
 @NoArgsConstructor
@@ -18,16 +17,23 @@ public class Completion {
 
     @JsonIgnore
     private String warning;
+
     private String id;
+
     private String object;
+
     private Long created;
+
     private String model;
+
     private List<Choice> choices;
+
     private Usage usage;
+
     private String systemFingerprint;
 
     public String firstText() {
-        return getChoices().get(0).getText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NoArgsConstructor
@@ -37,8 +43,11 @@ public class Completion {
     public static class Choice {
 
         private String finishReason;
+
         private Integer index;
+
         private LogProbs logprobs;
+
         private String text;
 
         @NoArgsConstructor
@@ -48,12 +57,12 @@ public class Completion {
         public static class LogProbs {
 
             private List<Integer> textOffset;
+
             private List<Double> tokenLogprobs;
+
             private List<String> tokens;
+
             private List<List<Double>> topLogprobs;
-
         }
-
     }
-
 }

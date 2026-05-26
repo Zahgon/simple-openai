@@ -21,25 +21,22 @@ import lombok.ToString;
 public class Reasoning {
 
     private ReasoningEffort effort;
+
     private Summary summary;
 
     public static Reasoning of(ReasoningEffort effort) {
-        return new Reasoning(effort, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Reasoning of(ReasoningEffort effort, Summary summary) {
-        return new Reasoning(effort, summary);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum Summary {
+
         @JsonProperty("auto")
-        AUTO,
-
-        @JsonProperty("concise")
-        CONCISE,
-
-        @JsonProperty("detailed")
-        DETAILED;
+        AUTO, @JsonProperty("concise")
+        CONCISE, @JsonProperty("detailed")
+        DETAILED
     }
-
 }

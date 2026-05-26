@@ -22,7 +22,7 @@ public class ToolChoice {
     private FunctionName function;
 
     public static ToolChoice function(String name) {
-        return new ToolChoice(ToolType.FUNCTION, new FunctionName(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @AllArgsConstructor
@@ -34,7 +34,5 @@ public class ToolChoice {
 
         @Required
         private String name;
-
     }
-
 }

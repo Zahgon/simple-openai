@@ -18,15 +18,11 @@ import lombok.ToString;
 public class Tool {
 
     protected ToolType type;
+
     protected ToolFunctionDef function;
 
     public static Tool function(FunctionDef function) {
-        return new Tool(ToolType.FUNCTION,
-                new ToolFunctionDef(
-                        function.getName(),
-                        function.getDescription(),
-                        function.getSchemaConverter().convert(function.getFunctionalClass()),
-                        function.getStrict()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @AllArgsConstructor
@@ -46,7 +42,5 @@ public class Tool {
         private JsonNode parameters;
 
         private Boolean strict;
-
     }
-
 }

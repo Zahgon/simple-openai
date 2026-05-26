@@ -24,26 +24,23 @@ import lombok.NonNull;
 public class ResponseFormat {
 
     public static final ResponseFormat TEXT = new ResponseFormat(ResponseFormatType.TEXT, null);
+
     public static final ResponseFormat JSON_OBJECT = new ResponseFormat(ResponseFormatType.JSON_OBJECT, null);
 
     private ResponseFormatType type;
+
     private JsonSchema jsonSchema;
 
     public static ResponseFormat jsonSchema(JsonSchema jsonSchema) {
-        return new ResponseFormat(ResponseFormatType.JSON_SCHEMA, jsonSchema);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum ResponseFormatType {
 
         @JsonProperty("text")
-        TEXT,
-
-        @JsonProperty("json_object")
-        JSON_OBJECT,
-
-        @JsonProperty("json_schema")
-        JSON_SCHEMA;
-
+        TEXT, @JsonProperty("json_object")
+        JSON_OBJECT, @JsonProperty("json_schema")
+        JSON_SCHEMA
     }
 
     @Getter
@@ -62,20 +59,15 @@ public class ResponseFormat {
         private Boolean strict;
 
         @Builder
-        public JsonSchema(String description, @NonNull String name, Boolean strict, Class<?> schemaClass,
-                JsonNode schema) {
+        public JsonSchema(String description, @NonNull String name, Boolean strict, Class<?> schemaClass, JsonNode schema) {
             this.description = description;
             this.name = name;
             this.strict = strict;
             if (schema != null) {
                 this.schema = schema;
             } else {
-                this.schema = schemaClass != null
-                        ? new DefaultSchemaConverter(Boolean.TRUE).convert(schemaClass)
-                        : null;
+                this.schema = schemaClass != null ? new DefaultSchemaConverter(Boolean.TRUE).convert(schemaClass) : null;
             }
         }
-
     }
-
 }

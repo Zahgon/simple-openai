@@ -15,7 +15,6 @@ import io.github.sashirestela.openai.support.Constant;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.experimental.SuperBuilder;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -24,8 +23,7 @@ import java.util.function.UnaryOperator;
 /**
  * The Gemini Vertex implementation which implements a subset of the standard services.
  */
-public class SimpleOpenAIGeminiVertex extends OpenAIProvider implements
-        ChatCompletionServices {
+public class SimpleOpenAIGeminiVertex extends OpenAIProvider implements ChatCompletionServices {
 
     /**
      * Constructor used to generate a builder.
@@ -39,21 +37,13 @@ public class SimpleOpenAIGeminiVertex extends OpenAIProvider implements
      * @param objectMapper   Provides JSON conversions either to and from objects. Optional.
      */
     @Builder
-    public SimpleOpenAIGeminiVertex(@NonNull String baseUrl, @NonNull Supplier<String> apiKeyProvider,
-            HttpClientAdapter clientAdapter, RetryConfig retryConfig,
-            ObjectMapper objectMapper) {
-        super(GeminiVertexConfigurator.builder()
-                .apiKeyProvider(apiKeyProvider)
-                .baseUrl(baseUrl)
-                .clientAdapter(clientAdapter)
-                .retryConfig(retryConfig)
-                .objectMapper(objectMapper)
-                .build());
+    public SimpleOpenAIGeminiVertex(@NonNull String baseUrl, @NonNull Supplier<String> apiKeyProvider, HttpClientAdapter clientAdapter, RetryConfig retryConfig, ObjectMapper objectMapper) {
+        super(GeminiVertexConfigurator.builder().apiKeyProvider(apiKeyProvider).baseUrl(baseUrl).clientAdapter(clientAdapter).retryConfig(retryConfig).objectMapper(objectMapper).build());
     }
 
     @Override
     public OpenAI.ChatCompletions chatCompletions() {
-        return getOrCreateService(OpenAI.ChatCompletions.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuperBuilder
@@ -63,13 +53,7 @@ public class SimpleOpenAIGeminiVertex extends OpenAIProvider implements
 
         @Override
         public ClientConfig buildConfig() {
-            return ClientConfig.builder()
-                    .baseUrl(baseUrl)
-                    .headers(Map.of())
-                    .requestInterceptor(makeRequestInterceptor())
-                    .responseInterceptor(makeResponseInterceptor())
-                    .objectMapper(objectMapper)
-                    .build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private UnaryOperator<HttpRequestData> makeRequestInterceptor() {
@@ -78,9 +62,7 @@ public class SimpleOpenAIGeminiVertex extends OpenAIProvider implements
                 var newUrl = request.getUrl().replaceFirst(VERSION_REGEX, "/");
                 request.setUrl(newUrl);
                 var headers = new HashMap<>(request.getHeaders());
-                headers.put(
-                        Constant.AUTHORIZATION_HEADER,
-                        Constant.BEARER_AUTHORIZATION + this.apiKeyProvider.get());
+                headers.put(Constant.AUTHORIZATION_HEADER, Constant.BEARER_AUTHORIZATION + this.apiKeyProvider.get());
                 request.setHeaders(headers);
                 return request;
             };
@@ -92,31 +74,24 @@ public class SimpleOpenAIGeminiVertex extends OpenAIProvider implements
                 if (body == null) {
                     return response;
                 }
-
                 try {
                     ObjectMapper mapper = new ObjectMapper();
                     var rootNode = mapper.readTree(body);
                     var choicesNode = rootNode.path("choices");
-
                     if (choicesNode.isArray() && !choicesNode.isEmpty()) {
                         var messageNode = choicesNode.get(0).path("message");
                         var contentNode = messageNode.path("content");
-
                         if (contentNode.isArray()) {
                             ((ObjectNode) messageNode).putNull("content");
                         }
                     }
-
                     String modifiedBody = mapper.writeValueAsString(rootNode);
                     response.setBody(modifiedBody);
                 } catch (Exception e) {
                     throw new SimpleOpenAIException("Failed to modify response", null, e);
                 }
-
                 return response;
             };
         }
-
     }
-
 }

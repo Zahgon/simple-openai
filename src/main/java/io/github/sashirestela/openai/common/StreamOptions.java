@@ -17,7 +17,6 @@ public class StreamOptions {
     private Boolean includeUsage;
 
     public static StreamOptions of(Boolean includeUsage) {
-        return new StreamOptions(includeUsage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

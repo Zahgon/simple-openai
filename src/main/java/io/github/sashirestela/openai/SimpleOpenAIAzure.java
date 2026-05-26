@@ -23,7 +23,6 @@ import io.github.sashirestela.openai.support.Constant;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.experimental.SuperBuilder;
-
 import java.net.http.HttpClient;
 import java.util.Map;
 import java.util.function.UnaryOperator;
@@ -32,10 +31,7 @@ import java.util.regex.Pattern;
 /**
  * The Azure OpenAI implementation which implements a subset of the standard services.
  */
-public class SimpleOpenAIAzure extends OpenAIProvider implements
-        ChatCompletionServices,
-        FileServices,
-        AssistantServices {
+public class SimpleOpenAIAzure extends OpenAIProvider implements ChatCompletionServices, FileServices, AssistantServices {
 
     /**
      * Constructor used to generate a builder.
@@ -54,68 +50,58 @@ public class SimpleOpenAIAzure extends OpenAIProvider implements
      * @param objectMapper  Provides Json conversions either to and from objects. Optional.
      */
     @Builder
-    public SimpleOpenAIAzure(@NonNull String apiKey, @NonNull String baseUrl, @NonNull String apiVersion,
-            HttpClient httpClient, HttpClientAdapter clientAdapter, RetryConfig retryConfig,
-            ObjectMapper objectMapper) {
-        super(AzureConfigurator.builder()
-                .apiKey(apiKey)
-                .baseUrl(baseUrl)
-                .apiVersion(apiVersion)
-                .httpClient(httpClient)
-                .clientAdapter(clientAdapter)
-                .retryConfig(retryConfig)
-                .objectMapper(objectMapper)
-                .build());
+    public SimpleOpenAIAzure(@NonNull String apiKey, @NonNull String baseUrl, @NonNull String apiVersion, HttpClient httpClient, HttpClientAdapter clientAdapter, RetryConfig retryConfig, ObjectMapper objectMapper) {
+        super(AzureConfigurator.builder().apiKey(apiKey).baseUrl(baseUrl).apiVersion(apiVersion).httpClient(httpClient).clientAdapter(clientAdapter).retryConfig(retryConfig).objectMapper(objectMapper).build());
     }
 
     @Override
     public OpenAI.ChatCompletions chatCompletions() {
-        return getOrCreateService(OpenAI.ChatCompletions.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OpenAI.Files files() {
-        return getOrCreateService(OpenAI.Files.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Assistants assistants() {
-        return getOrCreateService(OpenAIBeta2.Assistants.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ThreadMessages threadMessages() {
-        return getOrCreateService(OpenAIBeta2.ThreadMessages.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ThreadRunSteps threadRunSteps() {
-        return getOrCreateService(OpenAIBeta2.ThreadRunSteps.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ThreadRuns threadRuns() {
-        return getOrCreateService(OpenAIBeta2.ThreadRuns.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Threads threads() {
-        return getOrCreateService(OpenAIBeta2.Threads.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public VectorStoreFileBatches vectorStoreFileBatches() {
-        return getOrCreateService(OpenAIBeta2.VectorStoreFileBatches.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public VectorStoreFiles vectorStoreFiles() {
-        return getOrCreateService(OpenAIBeta2.VectorStoreFiles.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public VectorStores vectorStores() {
-        return getOrCreateService(OpenAIBeta2.VectorStores.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuperBuilder
@@ -125,15 +111,7 @@ public class SimpleOpenAIAzure extends OpenAIProvider implements
 
         @Override
         public ClientConfig buildConfig() {
-            return ClientConfig.builder()
-                    .baseUrl(baseUrl)
-                    .headers(Map.of(Constant.AZURE_APIKEY_HEADER, apiKey))
-                    .httpClient(httpClient)
-                    .clientAdapter(clientAdapter)
-                    .retryConfig(retryConfig)
-                    .requestInterceptor(makeRequestInterceptor())
-                    .objectMapper(objectMapper)
-                    .build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private UnaryOperator<HttpRequestData> makeRequestInterceptor() {
@@ -146,7 +124,6 @@ public class SimpleOpenAIAzure extends OpenAIProvider implements
                 }
                 url = makeNewUrl(url, apiVersion);
                 request.setUrl(url);
-
                 return request;
             };
         }
@@ -166,24 +143,19 @@ public class SimpleOpenAIAzure extends OpenAIProvider implements
             final String VERSION_REGEX = "(/v\\d+\\.*\\d*)";
             final String DEPLOYMENT_REGEX = "/deployments/[^/]+/";
             final String CHAT_COMPLETIONS_LITERAL = "/chat/completions";
-
             url += (url.contains("?") ? "&" : "?") + Constant.AZURE_API_VERSION + "=" + apiVersion;
             url = url.replaceFirst(VERSION_REGEX, "");
-
             // Strip deployment from URL unless it's /chat/completions call
             if (!url.contains(CHAT_COMPLETIONS_LITERAL)) {
                 url = url.replaceFirst(DEPLOYMENT_REGEX, "/");
             }
-
             return url;
         }
 
         private String extractDeployment(String url) {
             final String DEPLOYMENT_REGEX = "/deployments/([^/]+)/";
-
             var pattern = Pattern.compile(DEPLOYMENT_REGEX);
             var matcher = pattern.matcher(url);
-
             if (matcher.find()) {
                 return matcher.group(1);
             } else {
@@ -197,30 +169,24 @@ public class SimpleOpenAIAzure extends OpenAIProvider implements
             final String CLOSING_BRACE = "}";
             final String MODEL_LITERAL = "model";
             final String ASSISTANTS_LITERAL = "/assistants";
-
             var model = "";
             if (url.contains(ASSISTANTS_LITERAL)) {
                 model = "\"" + MODEL_LITERAL + "\":\"" + deployment + "\",";
             }
             body = body.replaceFirst(MODEL_ENTRY_REGEX, model);
             body = body.replaceFirst(TRAILING_COMMA_REGEX, CLOSING_BRACE);
-
             return body;
         }
 
         private Object getBodyForMap(String url, Map<String, Object> body, String deployment) {
             final String ASSISTANTS_LITERAL = "/assistants";
             final String MODEL_LITERAL = "model";
-
             if (url.contains(ASSISTANTS_LITERAL)) {
                 body.put(MODEL_LITERAL, deployment);
             } else {
                 body.remove(MODEL_LITERAL);
             }
-
             return body;
         }
-
     }
-
 }

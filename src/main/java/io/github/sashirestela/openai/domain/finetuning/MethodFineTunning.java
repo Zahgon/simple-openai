@@ -17,7 +17,9 @@ import lombok.ToString;
 public class MethodFineTunning {
 
     private MethodType type;
+
     private Supervised supervised;
+
     private Dpo dpo;
 
     private MethodFineTunning(MethodType type, Supervised supervised, Dpo dpo) {
@@ -27,21 +29,18 @@ public class MethodFineTunning {
     }
 
     public static MethodFineTunning supervised(HyperParams hyperParameters) {
-        return new MethodFineTunning(MethodType.SUPERVISED, new Supervised(hyperParameters), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MethodFineTunning dpo(HyperParams hyperParameters) {
-        return new MethodFineTunning(MethodType.DPO, null, new Dpo(hyperParameters));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum MethodType {
 
         @JsonProperty("supervised")
-        SUPERVISED,
-
-        @JsonProperty("dpo")
-        DPO;
-
+        SUPERVISED, @JsonProperty("dpo")
+        DPO
     }
 
     @Getter
@@ -56,7 +55,6 @@ public class MethodFineTunning {
         public Supervised(HyperParams hyperParameters) {
             this.hyperParameters = hyperParameters;
         }
-
     }
 
     @Getter
@@ -71,7 +69,5 @@ public class MethodFineTunning {
         public Dpo(HyperParams hyperParameters) {
             this.hyperParameters = hyperParameters;
         }
-
     }
-
 }

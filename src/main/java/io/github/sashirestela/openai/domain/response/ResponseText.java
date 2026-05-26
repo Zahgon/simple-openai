@@ -28,15 +28,15 @@ public class ResponseText {
     private ResponseTextFormat format;
 
     public static ResponseText text() {
-        return new ResponseText(new ResponseTextFormat(ResponseFormatType.TEXT));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResponseText jsonObject() {
-        return new ResponseText(new ResponseTextFormat(ResponseFormatType.JSON_OBJECT));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResponseText jsonSchema(ResponseTextFormat.ResponseTextFormatJsonSchema format) {
-        return new ResponseText(format);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -68,8 +68,7 @@ public class ResponseText {
             private Boolean strict;
 
             @Builder
-            public ResponseTextFormatJsonSchema(String name, JsonNode schema, String description, Boolean strict,
-                    Class<?> schemaClass) {
+            public ResponseTextFormatJsonSchema(String name, JsonNode schema, String description, Boolean strict, Class<?> schemaClass) {
                 this.type = ResponseFormatType.JSON_SCHEMA;
                 this.name = name;
                 this.description = description;
@@ -77,28 +76,13 @@ public class ResponseText {
                 if (schema != null) {
                     this.schema = schema;
                 } else {
-                    this.schema = schemaClass != null
-                            ? new DefaultSchemaConverter(Boolean.TRUE).convert(schemaClass)
-                            : null;
+                    this.schema = schemaClass != null ? new DefaultSchemaConverter(Boolean.TRUE).convert(schemaClass) : null;
                 }
             }
 
             public static ResponseTextFormatJsonSchema of(Class<?> schemaClass) {
-                var name = schemaClass.getSimpleName();
-                var description = schemaClass.isAnnotationPresent(JsonClassDescription.class)
-                        ? schemaClass.getAnnotation(JsonClassDescription.class).value()
-                        : "";
-                var strict = Boolean.TRUE;
-                return ResponseTextFormatJsonSchema.builder()
-                        .name(name)
-                        .description(description)
-                        .strict(strict)
-                        .schemaClass(schemaClass)
-                        .build();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
-
 }

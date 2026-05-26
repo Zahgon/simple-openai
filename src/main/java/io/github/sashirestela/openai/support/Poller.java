@@ -4,7 +4,6 @@ import io.github.sashirestela.openai.exception.PollingAbortedException;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NonNull;
-
 import java.time.Duration;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
@@ -25,19 +24,6 @@ public class Poller<T> {
     private Predicate<T> abortIf;
 
     public T execute(T startValue) {
-        T object = startValue;
-        do {
-            try {
-                java.lang.Thread.sleep(interval.toMillis());
-            } catch (InterruptedException e) {
-                java.lang.Thread.currentThread().interrupt();
-            }
-            if (abortIf != null && abortIf.test(object)) {
-                throw new PollingAbortedException("Polling aborted due to abort condition.");
-            }
-            object = pollFunction.apply(object);
-        } while (continueIf.test(object));
-        return object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

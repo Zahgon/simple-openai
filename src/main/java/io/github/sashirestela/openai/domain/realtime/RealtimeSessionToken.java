@@ -14,7 +14,7 @@ public class RealtimeSessionToken extends RealtimeSession {
     private Secret clientSecret;
 
     public Secret getClientSecretAtResponse() {
-        return clientSecret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NoArgsConstructor
@@ -24,8 +24,7 @@ public class RealtimeSessionToken extends RealtimeSession {
     public static class Secret {
 
         private String value;
+
         private Long expiresAt;
-
     }
-
 }

@@ -28,11 +28,8 @@ public class ModerationRequest {
     public enum MultiModalType {
 
         @JsonProperty("text")
-        TEXT,
-
-        @JsonProperty("image_url")
-        IMAGE_URL;
-
+        TEXT, @JsonProperty("image_url")
+        IMAGE_URL
     }
 
     @Getter
@@ -56,9 +53,8 @@ public class ModerationRequest {
             }
 
             public static TextInput of(String text) {
-                return new TextInput(text);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         @Getter
@@ -76,7 +72,7 @@ public class ModerationRequest {
             }
 
             public static ImageUrlInput of(String url) {
-                return new ImageUrlInput(new ImageUrl(url));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Getter
@@ -89,11 +85,7 @@ public class ModerationRequest {
                 public ImageUrl(String url) {
                     this.url = url;
                 }
-
             }
-
         }
-
     }
-
 }

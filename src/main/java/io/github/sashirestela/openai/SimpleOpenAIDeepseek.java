@@ -14,13 +14,10 @@ import io.github.sashirestela.openai.support.Constant;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.experimental.SuperBuilder;
-
 import java.util.Map;
 import java.util.Optional;
 
-public class SimpleOpenAIDeepseek extends OpenAIProvider implements
-        ChatCompletionServices,
-        ModelServices {
+public class SimpleOpenAIDeepseek extends OpenAIProvider implements ChatCompletionServices, ModelServices {
 
     /**
      * Constructor used to generate a builder.
@@ -34,25 +31,18 @@ public class SimpleOpenAIDeepseek extends OpenAIProvider implements
      * @param objectMapper  Provides Json conversions either to and from objects. Optional.
      */
     @Builder
-    public SimpleOpenAIDeepseek(@NonNull String apiKey, String baseUrl, HttpClientAdapter clientAdapter,
-            RetryConfig retryConfig, ObjectMapper objectMapper) {
-        super(DeepseekConfigurator.builder()
-                .apiKey(apiKey)
-                .baseUrl(baseUrl)
-                .clientAdapter(clientAdapter)
-                .retryConfig(retryConfig)
-                .objectMapper(objectMapper)
-                .build());
+    public SimpleOpenAIDeepseek(@NonNull String apiKey, String baseUrl, HttpClientAdapter clientAdapter, RetryConfig retryConfig, ObjectMapper objectMapper) {
+        super(DeepseekConfigurator.builder().apiKey(apiKey).baseUrl(baseUrl).clientAdapter(clientAdapter).retryConfig(retryConfig).objectMapper(objectMapper).build());
     }
 
     @Override
     public ChatCompletions chatCompletions() {
-        return getOrCreateService(OpenAI.ChatCompletions.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Models models() {
-        return getOrCreateService(OpenAI.Models.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuperBuilder
@@ -60,15 +50,7 @@ public class SimpleOpenAIDeepseek extends OpenAIProvider implements
 
         @Override
         public ClientConfig buildConfig() {
-            return ClientConfig.builder()
-                    .baseUrl(Optional.ofNullable(baseUrl).orElse(Constant.DEEPSEEK_BASE_URL))
-                    .headers(Map.of(Constant.AUTHORIZATION_HEADER, Constant.BEARER_AUTHORIZATION + apiKey))
-                    .clientAdapter(clientAdapter)
-                    .retryConfig(retryConfig)
-                    .objectMapper(objectMapper)
-                    .build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

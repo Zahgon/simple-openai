@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-
 import java.util.AbstractList;
 import java.util.List;
 
@@ -18,32 +17,35 @@ import java.util.List;
 public class Page<T> extends AbstractList<T> {
 
     private String object;
+
     private List<T> data;
+
     private String firstId;
+
     private String lastId;
+
     private boolean hasMore;
 
     @Override
     public T get(int index) {
-        return data.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T first() {
-        return get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T last() {
-        return get(size() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object other) {
-        return super.equals(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

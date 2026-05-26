@@ -10,7 +10,7 @@ public class OpenAIException extends RuntimeException {
     }
 
     public OpenAIResponseInfo getResponseInfo() {
-        return responseInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class BadRequestException extends OpenAIException {
@@ -18,7 +18,6 @@ public class OpenAIException extends RuntimeException {
         public BadRequestException(OpenAIResponseInfo responseInfo) {
             super(responseInfo);
         }
-
     }
 
     public static class AuthenticationException extends OpenAIException {
@@ -26,7 +25,6 @@ public class OpenAIException extends RuntimeException {
         public AuthenticationException(OpenAIResponseInfo responseInfo) {
             super(responseInfo);
         }
-
     }
 
     public static class PermissionDeniedException extends OpenAIException {
@@ -34,7 +32,6 @@ public class OpenAIException extends RuntimeException {
         public PermissionDeniedException(OpenAIResponseInfo responseInfo) {
             super(responseInfo);
         }
-
     }
 
     public static class NotFoundException extends OpenAIException {
@@ -42,7 +39,6 @@ public class OpenAIException extends RuntimeException {
         public NotFoundException(OpenAIResponseInfo responseInfo) {
             super(responseInfo);
         }
-
     }
 
     public static class UnprocessableEntityException extends OpenAIException {
@@ -50,7 +46,6 @@ public class OpenAIException extends RuntimeException {
         public UnprocessableEntityException(OpenAIResponseInfo responseInfo) {
             super(responseInfo);
         }
-
     }
 
     public static class RateLimitException extends OpenAIException {
@@ -58,7 +53,6 @@ public class OpenAIException extends RuntimeException {
         public RateLimitException(OpenAIResponseInfo responseInfo) {
             super(responseInfo);
         }
-
     }
 
     public static class InternalServerException extends OpenAIException {
@@ -66,7 +60,6 @@ public class OpenAIException extends RuntimeException {
         public InternalServerException(OpenAIResponseInfo responseInfo) {
             super(responseInfo);
         }
-
     }
 
     public static class UnexpectedStatusCodeException extends OpenAIException {
@@ -74,7 +67,5 @@ public class OpenAIException extends RuntimeException {
         public UnexpectedStatusCodeException(OpenAIResponseInfo responseInfo) {
             super(responseInfo);
         }
-
     }
-
 }

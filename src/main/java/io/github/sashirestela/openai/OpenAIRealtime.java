@@ -8,7 +8,6 @@ import io.github.sashirestela.openai.base.RealtimeConfig;
 import io.github.sashirestela.openai.domain.realtime.BaseEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -21,18 +20,12 @@ public class OpenAIRealtime {
     private static final Logger logger = LoggerFactory.getLogger(OpenAIRealtime.class);
 
     private final CleverClient.WebSocket webSocket;
+
     private Map<Class<?>, Consumer<Object>> eventHandlers = new HashMap<>();
 
     public OpenAIRealtime(RealtimeConfig realtimeConfig) {
-        webSocket = CleverClient.WebSocket.builder()
-                .baseUrl(realtimeConfig.getEndpointUrl())
-                .queryParams(realtimeConfig.getQueryParams())
-                .headers(realtimeConfig.getHeaders())
-                .webSockewAdapter(Optional.ofNullable(realtimeConfig.getWebSocketAdapter())
-                        // Lazy evaluation to not fail on devices without support for HttpClient
-                        .orElseGet(() -> new JavaHttpWebSocketAdapter()))
-                .build();
-
+        webSocket = CleverClient.WebSocket.builder().baseUrl(realtimeConfig.getEndpointUrl()).queryParams(realtimeConfig.getQueryParams()).headers(realtimeConfig.getHeaders()).webSockewAdapter(Optional.ofNullable(realtimeConfig.getWebSocketAdapter()).// Lazy evaluation to not fail on devices without support for HttpClient
+        orElseGet(() -> new JavaHttpWebSocketAdapter())).build();
         webSocket.onMessage(message -> {
             logger.debug("Response Event : {}", message);
             try {
@@ -48,37 +41,30 @@ public class OpenAIRealtime {
     }
 
     public <T> void onEvent(Class<T> eventClass, Consumer<T> handler) {
-        @SuppressWarnings("unchecked")
-        Consumer<Object> genericHandler = (Consumer<Object>) handler;
-        this.eventHandlers.put(eventClass, genericHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onOpen(Action openHandler) {
-        this.webSocket.onOpen(openHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onClose(BiConsumer<Integer, String> closeHandler) {
-        this.webSocket.onClose(closeHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onError(Consumer<Throwable> errorHandler) {
-        this.webSocket.onError(errorHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompletableFuture<Void> connect() {
-        logger.debug("Starting connection");
-        return this.webSocket.connect();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void disconnect() {
-        logger.debug("Closing connection");
-        this.webSocket.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompletableFuture<Void> send(BaseEvent clientEvent) {
-        var jsonData = JsonUtil.objectToJson(clientEvent);
-        logger.debug("Request Event : {}", jsonData);
-        return this.webSocket.send(jsonData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -23,7 +23,6 @@ import lombok.Getter;
 import lombok.Singular;
 import lombok.ToString;
 import lombok.With;
-
 import java.util.List;
 import java.util.Map;
 
@@ -114,26 +113,18 @@ public class ChatRequest {
     public enum Modality {
 
         @JsonProperty("text")
-        TEXT,
-
-        @JsonProperty("audio")
-        AUDIO;
-
+        TEXT, @JsonProperty("audio")
+        AUDIO
     }
 
     public enum ServiceTier {
 
         @JsonProperty("auto")
-        AUTO,
-
-        @JsonProperty("flex")
-        FLEX,
-
-        @JsonProperty("default")
-        DEFAULT,
-
-        @JsonProperty("on_demand") // See https://console.groq.com/docs/flex-processing#service-tier-parameter
-        ON_DEMAND;
+        AUTO, @JsonProperty("flex")
+        FLEX, @JsonProperty("default")
+        DEFAULT, // See https://console.groq.com/docs/flex-processing#service-tier-parameter
+        @JsonProperty("on_demand")
+        ON_DEMAND
     }
 
     @Getter
@@ -154,22 +145,16 @@ public class ChatRequest {
         }
 
         public static Audio of(Voice voice, AudioFormat format) {
-            return new Audio(voice, format);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public enum ReasoningEffort {
+
         @JsonProperty("minimal")
-        MINIMAL,
-
-        @JsonProperty("low")
-        LOW,
-
-        @JsonProperty("medium")
-        MEDIUM,
-
-        @JsonProperty("high")
+        MINIMAL, @JsonProperty("low")
+        LOW, @JsonProperty("medium")
+        MEDIUM, @JsonProperty("high")
         HIGH
     }
 
@@ -180,6 +165,7 @@ public class ChatRequest {
     public static class WebSearchOptions {
 
         private ContextSize searchContextSize;
+
         private UserLocation userLocation;
 
         @Builder
@@ -189,7 +175,7 @@ public class ChatRequest {
         }
 
         public static WebSearchOptions of() {
-            return WebSearchOptions.builder().build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Getter
@@ -199,6 +185,7 @@ public class ChatRequest {
         public static class UserLocation {
 
             private ApproxLocation approximate;
+
             private String type;
 
             private UserLocation(ApproxLocation approximate) {
@@ -207,9 +194,8 @@ public class ChatRequest {
             }
 
             public static UserLocation of(ApproxLocation approximate) {
-                return new UserLocation(approximate);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         @Getter
@@ -219,8 +205,11 @@ public class ChatRequest {
         public static class ApproxLocation {
 
             private String city;
+
             private String country;
+
             private String region;
+
             private String timezone;
 
             @Builder
@@ -230,9 +219,6 @@ public class ChatRequest {
                 this.region = region;
                 this.timezone = timezone;
             }
-
         }
-
     }
-
 }

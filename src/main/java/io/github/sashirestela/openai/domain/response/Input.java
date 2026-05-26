@@ -25,7 +25,6 @@ import lombok.Setter;
 import lombok.Singular;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
-
 import java.util.List;
 import java.util.Map;
 
@@ -55,9 +54,8 @@ public abstract class Input {
         }
 
         public static InputMessage of(Object content, MessageRole role) {
-            return new InputMessage(content, role);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -78,17 +76,12 @@ public abstract class Input {
         }
 
         public static ItemReference of(String id) {
-            return new ItemReference(id);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
-    @JsonSubTypes({
-            @JsonSubTypes.Type(value = Content.TextInputContent.class, name = "input_text"),
-            @JsonSubTypes.Type(value = Content.ImageInputContent.class, name = "input_image"),
-            @JsonSubTypes.Type(value = Content.FileInputContent.class, name = "input_file"),
-    })
+    @JsonSubTypes({ @JsonSubTypes.Type(value = Content.TextInputContent.class, name = "input_text"), @JsonSubTypes.Type(value = Content.ImageInputContent.class, name = "input_image"), @JsonSubTypes.Type(value = Content.FileInputContent.class, name = "input_file") })
     @Getter
     @Setter
     public abstract static class Content {
@@ -111,9 +104,8 @@ public abstract class Input {
             }
 
             public static TextInputContent of(String text) {
-                return new TextInputContent(text);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         @NoArgsConstructor
@@ -140,9 +132,8 @@ public abstract class Input {
             }
 
             public static ImageInputContent of(String imageUrl) {
-                return ImageInputContent.builder().imageUrl(imageUrl).detail(ImageDetail.AUTO).build();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         @NoArgsConstructor
@@ -165,9 +156,7 @@ public abstract class Input {
                 this.filename = filename;
                 this.type = ContentType.INPUT_FILE;
             }
-
         }
-
     }
 
     @Getter
@@ -175,6 +164,7 @@ public abstract class Input {
     public abstract static class Item extends Input {
 
         protected ItemType type;
+
         protected String id;
 
         @NoArgsConstructor
@@ -199,7 +189,6 @@ public abstract class Input {
                 this.status = status;
                 this.type = ItemType.MESSAGE;
             }
-
         }
 
         @NoArgsConstructor
@@ -225,7 +214,6 @@ public abstract class Input {
                 this.role = MessageRole.ASSISTANT;
                 this.type = ItemType.MESSAGE;
             }
-
         }
 
         @NoArgsConstructor
@@ -246,15 +234,13 @@ public abstract class Input {
             private List<FileSearchResult> results;
 
             @Builder
-            public FileSearchCallItem(String id, List<String> queries, SearchStatus status,
-                    List<FileSearchResult> results) {
+            public FileSearchCallItem(String id, List<String> queries, SearchStatus status, List<FileSearchResult> results) {
                 this.id = id;
                 this.queries = queries;
                 this.status = status;
                 this.results = results;
                 this.type = ItemType.FILE_SEARCH_CALL;
             }
-
         }
 
         @NoArgsConstructor
@@ -278,8 +264,7 @@ public abstract class Input {
             private ItemStatus status;
 
             @Builder
-            public ComputerCallItem(Action action, String callId, String id, List<SafetyCheck> pendingSafetyChecks,
-                    ItemStatus status) {
+            public ComputerCallItem(Action action, String callId, String id, List<SafetyCheck> pendingSafetyChecks, ItemStatus status) {
                 this.action = action;
                 this.callId = callId;
                 this.id = id;
@@ -287,7 +272,6 @@ public abstract class Input {
                 this.status = status;
                 this.type = ItemType.COMPUTER_CALL;
             }
-
         }
 
         @NoArgsConstructor
@@ -310,8 +294,7 @@ public abstract class Input {
             private ItemStatus status;
 
             @Builder
-            public ComputerCallOutputItem(String callId, ScreenshotImage output,
-                    List<SafetyCheck> acknowledgedSafetyChecks, String id, ItemStatus status) {
+            public ComputerCallOutputItem(String callId, ScreenshotImage output, List<SafetyCheck> acknowledgedSafetyChecks, String id, ItemStatus status) {
                 this.callId = callId;
                 this.output = output;
                 this.acknowledgedSafetyChecks = acknowledgedSafetyChecks;
@@ -319,7 +302,6 @@ public abstract class Input {
                 this.status = status;
                 this.type = ItemType.COMPUTER_CALL_OUTPUT;
             }
-
         }
 
         @NoArgsConstructor
@@ -342,7 +324,6 @@ public abstract class Input {
                 this.status = status;
                 this.type = ItemType.WEB_SEARCH_CALL;
             }
-
         }
 
         @NoArgsConstructor
@@ -373,7 +354,6 @@ public abstract class Input {
                 this.status = status;
                 this.type = ItemType.FUNCTION_CALL;
             }
-
         }
 
         @NoArgsConstructor
@@ -399,7 +379,6 @@ public abstract class Input {
                 this.status = status;
                 this.type = ItemType.FUNCTION_CALL_OUTPUT;
             }
-
         }
 
         @NoArgsConstructor
@@ -417,15 +396,13 @@ public abstract class Input {
             private ItemStatus status;
 
             @Builder
-            public ReasoningItem(String id, List<ReasoningContent> summary, String encryptedContent,
-                    ItemStatus status) {
+            public ReasoningItem(String id, List<ReasoningContent> summary, String encryptedContent, ItemStatus status) {
                 this.id = id;
                 this.summary = summary;
                 this.encryptedContent = encryptedContent;
                 this.status = status;
                 this.type = ItemType.REASONING;
             }
-
         }
 
         @NoArgsConstructor
@@ -442,14 +419,17 @@ public abstract class Input {
             private ItemStatus status;
 
             private String revisedPrompt;
+
             private ImageBackground background;
+
             private ImageFormat outputFormat;
+
             private ImageQuality quality;
+
             private String size;
 
             @Builder
-            public ImageGenerationCallItem(String id, String result, ItemStatus status, String revisedPrompt,
-                    ImageBackground background, ImageFormat outputFormat, ImageQuality quality, String size) {
+            public ImageGenerationCallItem(String id, String result, ItemStatus status, String revisedPrompt, ImageBackground background, ImageFormat outputFormat, ImageQuality quality, String size) {
                 this.id = id;
                 this.result = result;
                 this.status = status;
@@ -460,7 +440,6 @@ public abstract class Input {
                 this.size = size;
                 this.type = ItemType.IMAGE_GENERATION_CALL;
             }
-
         }
 
         @NoArgsConstructor
@@ -481,8 +460,7 @@ public abstract class Input {
             private String containerId;
 
             @Builder
-            public CodeInterpreterCallItem(String id, String code, List<CodeInterpreterOutput> outputs,
-                    ItemStatus status, String containerId) {
+            public CodeInterpreterCallItem(String id, String code, List<CodeInterpreterOutput> outputs, ItemStatus status, String containerId) {
                 this.id = id;
                 this.code = code;
                 this.outputs = outputs;
@@ -490,7 +468,6 @@ public abstract class Input {
                 this.containerId = containerId;
                 this.type = ItemType.CODE_INTERPRETER_CALL;
             }
-
         }
 
         @NoArgsConstructor
@@ -517,7 +494,6 @@ public abstract class Input {
                 this.status = status;
                 this.type = ItemType.LOCAL_SHELL_CALL;
             }
-
         }
 
         @NoArgsConstructor
@@ -539,7 +515,6 @@ public abstract class Input {
                 this.status = status;
                 this.type = ItemType.LOCAL_SHELL_CALL_OUTPUT;
             }
-
         }
 
         @NoArgsConstructor
@@ -565,7 +540,6 @@ public abstract class Input {
                 this.error = error;
                 this.type = ItemType.MCP_LIST_TOOLS;
             }
-
         }
 
         @NoArgsConstructor
@@ -592,7 +566,6 @@ public abstract class Input {
                 this.serverLabel = serverLabel;
                 this.type = ItemType.MCP_APPROVAL_REQUEST;
             }
-
         }
 
         @NoArgsConstructor
@@ -618,7 +591,6 @@ public abstract class Input {
                 this.reason = reason;
                 this.type = ItemType.MCP_APPROVAL_RESPONSE;
             }
-
         }
 
         @NoArgsConstructor
@@ -638,12 +610,13 @@ public abstract class Input {
             private String serverLabel;
 
             private String error;
+
             private String output;
+
             private String approvalRequestId;
 
             @Builder
-            public McpCallItem(String id, String arguments, String name, String serverLabel, String error,
-                    String output, String approvalRequestId) {
+            public McpCallItem(String id, String arguments, String name, String serverLabel, String error, String output, String approvalRequestId) {
                 this.id = id;
                 this.arguments = arguments;
                 this.name = name;
@@ -653,16 +626,11 @@ public abstract class Input {
                 this.approvalRequestId = approvalRequestId;
                 this.type = ItemType.MCP_CALL;
             }
-
         }
-
     }
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
-    @JsonSubTypes({
-            @JsonSubTypes.Type(value = OutputContent.TextOutputContent.class, name = "output_text"),
-            @JsonSubTypes.Type(value = OutputContent.RefusalOutputContent.class, name = "refusal"),
-    })
+    @JsonSubTypes({ @JsonSubTypes.Type(value = OutputContent.TextOutputContent.class, name = "output_text"), @JsonSubTypes.Type(value = OutputContent.RefusalOutputContent.class, name = "refusal") })
     @Getter
     @Setter
     public abstract static class OutputContent {
@@ -692,7 +660,6 @@ public abstract class Input {
                 this.logprobs = logprobs;
                 this.type = OutputContentType.OUTPUT_TEXT;
             }
-
         }
 
         @NoArgsConstructor
@@ -710,20 +677,13 @@ public abstract class Input {
             }
 
             public static RefusalOutputContent of(String refusal) {
-                return new RefusalOutputContent(refusal);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
-    @JsonSubTypes({
-            @JsonSubTypes.Type(value = Citation.FileCitation.class, name = "file_citation"),
-            @JsonSubTypes.Type(value = Citation.UrlCitation.class, name = "url_citation"),
-            @JsonSubTypes.Type(value = Citation.ContainerFileCitation.class, name = "container_file_citation"),
-            @JsonSubTypes.Type(value = Citation.FilePath.class, name = "file_path"),
-    })
+    @JsonSubTypes({ @JsonSubTypes.Type(value = Citation.FileCitation.class, name = "file_citation"), @JsonSubTypes.Type(value = Citation.UrlCitation.class, name = "url_citation"), @JsonSubTypes.Type(value = Citation.ContainerFileCitation.class, name = "container_file_citation"), @JsonSubTypes.Type(value = Citation.FilePath.class, name = "file_path") })
     @Getter
     @Setter
     public abstract static class Citation {
@@ -753,7 +713,6 @@ public abstract class Input {
                 this.filename = filename;
                 this.type = CitationType.FILE_CITATION;
             }
-
         }
 
         @NoArgsConstructor
@@ -783,7 +742,6 @@ public abstract class Input {
                 this.url = url;
                 this.type = CitationType.URL_CITATION;
             }
-
         }
 
         @NoArgsConstructor
@@ -813,7 +771,6 @@ public abstract class Input {
                 this.fileId = fileId;
                 this.type = CitationType.CONTAINER_FILE_CITATION;
             }
-
         }
 
         @NoArgsConstructor
@@ -836,18 +793,13 @@ public abstract class Input {
             }
 
             public static FilePath of(String fileId, Integer index) {
-                return new FilePath(fileId, index);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
-    @JsonSubTypes({
-            @JsonSubTypes.Type(value = CodeInterpreterOutput.TextOutput.class, name = "logs"),
-            @JsonSubTypes.Type(value = CodeInterpreterOutput.FileOutput.class, name = "files"),
-    })
+    @JsonSubTypes({ @JsonSubTypes.Type(value = CodeInterpreterOutput.TextOutput.class, name = "logs"), @JsonSubTypes.Type(value = CodeInterpreterOutput.FileOutput.class, name = "files") })
     @Getter
     @Setter
     public abstract static class CodeInterpreterOutput {
@@ -870,9 +822,8 @@ public abstract class Input {
             }
 
             public static TextOutput of(String logs) {
-                return new TextOutput(logs);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         @NoArgsConstructor
@@ -891,19 +842,13 @@ public abstract class Input {
             }
 
             public static FileOutput of(List<CodeInterpreterFile> files) {
-                return new FileOutput(files);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
-    @JsonSubTypes({
-            @JsonSubTypes.Type(value = WebSearchAction.SearchAction.class, name = "search"),
-            @JsonSubTypes.Type(value = WebSearchAction.OpenPageAction.class, name = "open_page"),
-            @JsonSubTypes.Type(value = WebSearchAction.FindAction.class, name = "find"),
-    })
+    @JsonSubTypes({ @JsonSubTypes.Type(value = WebSearchAction.SearchAction.class, name = "search"), @JsonSubTypes.Type(value = WebSearchAction.OpenPageAction.class, name = "open_page"), @JsonSubTypes.Type(value = WebSearchAction.FindAction.class, name = "find") })
     @Getter
     @Setter
     public abstract static class WebSearchAction {
@@ -926,9 +871,8 @@ public abstract class Input {
             }
 
             public static SearchAction of(String query) {
-                return new SearchAction(query);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         @NoArgsConstructor
@@ -947,9 +891,8 @@ public abstract class Input {
             }
 
             public static OpenPageAction of(String url) {
-                return new OpenPageAction(url);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         @NoArgsConstructor
@@ -972,11 +915,9 @@ public abstract class Input {
             }
 
             public static FindAction of(String pattern, String url) {
-                return new FindAction(pattern, url);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
 
     @NoArgsConstructor
@@ -999,7 +940,6 @@ public abstract class Input {
         private Double score;
 
         private String text;
-
     }
 
     @NoArgsConstructor
@@ -1017,7 +957,6 @@ public abstract class Input {
         private String code;
 
         private String message;
-
     }
 
     @NoArgsConstructor
@@ -1028,7 +967,9 @@ public abstract class Input {
     public static class ScreenshotImage {
 
         private String fileId;
+
         private String imageUrl;
+
         private String type;
 
         @Builder
@@ -1037,7 +978,6 @@ public abstract class Input {
             this.imageUrl = imageUrl;
             this.type = "computer_screenshot";
         }
-
     }
 
     @NoArgsConstructor
@@ -1058,9 +998,8 @@ public abstract class Input {
         }
 
         public static ReasoningContent of(String text) {
-            return new ReasoningContent(text);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -1082,9 +1021,8 @@ public abstract class Input {
         }
 
         public static CodeInterpreterFile of(String fileId, String mimeType) {
-            return new CodeInterpreterFile(fileId, mimeType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NoArgsConstructor
@@ -1104,7 +1042,9 @@ public abstract class Input {
         private String type;
 
         private Integer timeoutMs;
+
         private String user;
+
         private String workingDirectory;
 
         @Builder
@@ -1116,7 +1056,6 @@ public abstract class Input {
             this.workingDirectory = workingDirectory;
             this.type = "exec";
         }
-
     }
 
     @NoArgsConstructor
@@ -1143,7 +1082,6 @@ public abstract class Input {
             this.annotations = annotations;
             this.description = description;
         }
-
     }
 
     @NoArgsConstructor
@@ -1162,7 +1100,6 @@ public abstract class Input {
 
         @Required
         protected String token;
-
     }
 
     @NoArgsConstructor
@@ -1175,179 +1112,114 @@ public abstract class Input {
 
         @Required
         private List<BasicLogProb> topLogprobs;
-
     }
 
     public enum InputType {
 
         @JsonProperty("message")
-        MESSAGE,
-
-        @JsonProperty("item_reference")
-        ITEM_REFERENCE;
-
+        MESSAGE, @JsonProperty("item_reference")
+        ITEM_REFERENCE
     }
 
     public enum MessageRole {
 
         @JsonProperty("user")
-        USER,
-
-        @JsonProperty("assistant")
-        ASSISTANT,
-
-        @JsonProperty("system")
-        SYSTEM,
-
-        @JsonProperty("developer")
-        DEVELOPER;
-
+        USER, @JsonProperty("assistant")
+        ASSISTANT, @JsonProperty("system")
+        SYSTEM, @JsonProperty("developer")
+        DEVELOPER
     }
 
     public enum ItemType {
 
         @JsonProperty("message")
         MESSAGE,
-
         @JsonProperty("file_search_call")
         FILE_SEARCH_CALL,
-
         @JsonProperty("computer_call")
         COMPUTER_CALL,
-
         @JsonProperty("computer_call_output")
         COMPUTER_CALL_OUTPUT,
-
         @JsonProperty("web_search_call")
         WEB_SEARCH_CALL,
-
         @JsonProperty("function_call")
         FUNCTION_CALL,
-
         @JsonProperty("function_call_output")
         FUNCTION_CALL_OUTPUT,
-
         @JsonProperty("reasoning")
         REASONING,
-
         @JsonProperty("image_generation_call")
         IMAGE_GENERATION_CALL,
-
         @JsonProperty("code_interpreter_call")
         CODE_INTERPRETER_CALL,
-
         @JsonProperty("local_shell_call")
         LOCAL_SHELL_CALL,
-
         @JsonProperty("local_shell_call_output")
         LOCAL_SHELL_CALL_OUTPUT,
-
         @JsonProperty("mcp_list_tools")
         MCP_LIST_TOOLS,
-
         @JsonProperty("mcp_approval_request")
         MCP_APPROVAL_REQUEST,
-
         @JsonProperty("mcp_approval_response")
         MCP_APPROVAL_RESPONSE,
-
         @JsonProperty("mcp_call")
-        MCP_CALL;
-
+        MCP_CALL
     }
 
     public enum ContentType {
 
         @JsonProperty("input_text")
-        INPUT_TEXT,
-
-        @JsonProperty("input_image")
-        INPUT_IMAGE,
-
-        @JsonProperty("input_file")
-        INPUT_FILE;
-
+        INPUT_TEXT, @JsonProperty("input_image")
+        INPUT_IMAGE, @JsonProperty("input_file")
+        INPUT_FILE
     }
 
     public enum OutputContentType {
 
         @JsonProperty("output_text")
-        OUTPUT_TEXT,
-
-        @JsonProperty("refusal")
-        REFUSAL;
-
+        OUTPUT_TEXT, @JsonProperty("refusal")
+        REFUSAL
     }
 
     public enum ItemStatus {
 
         @JsonProperty("in_progress")
-        IN_PROGRESS,
-
-        @JsonProperty("completed")
-        COMPLETED,
-
-        @JsonProperty("incomplete")
-        INCOMPLETE;
-
+        IN_PROGRESS, @JsonProperty("completed")
+        COMPLETED, @JsonProperty("incomplete")
+        INCOMPLETE
     }
 
     public enum SearchStatus {
 
         @JsonProperty("in_progress")
-        IN_PROGRESS,
-
-        @JsonProperty("searching")
-        SEARCHING,
-
-        @JsonProperty("completed")
-        COMPLETED,
-
-        @JsonProperty("incomplete")
-        INCOMPLETE,
-
-        @JsonProperty("failed")
-        FAILED;
-
+        IN_PROGRESS, @JsonProperty("searching")
+        SEARCHING, @JsonProperty("completed")
+        COMPLETED, @JsonProperty("incomplete")
+        INCOMPLETE, @JsonProperty("failed")
+        FAILED
     }
 
     public enum CitationType {
 
         @JsonProperty("file_citation")
-        FILE_CITATION,
-
-        @JsonProperty("url_citation")
-        URL_CITATION,
-
-        @JsonProperty("container_file_citation")
-        CONTAINER_FILE_CITATION,
-
-        @JsonProperty("file_path")
-        FILE_PATH;
-
+        FILE_CITATION, @JsonProperty("url_citation")
+        URL_CITATION, @JsonProperty("container_file_citation")
+        CONTAINER_FILE_CITATION, @JsonProperty("file_path")
+        FILE_PATH
     }
 
     public enum CodeInterpreterOutputType {
 
         @JsonProperty("logs")
-        LOGS,
-
-        @JsonProperty("files")
-        FILES;
-
+        LOGS, @JsonProperty("files")
+        FILES
     }
 
     public enum WebSearchActionType {
 
         @JsonProperty("search")
-        SEARCH,
-
-        @JsonProperty("open_page")
-        OPEN_PAGE,
-
-        @JsonProperty("find")
-        FIND;
-
+        SEARCH, @JsonProperty("open_page")
+        OPEN_PAGE, @JsonProperty("find")
+        FIND
     }
-
 }

@@ -34,7 +34,6 @@ public class HyperParams {
     private Object nEpochs;
 
     public Object getnEpochs() {
-        return nEpochs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

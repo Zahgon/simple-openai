@@ -29,13 +29,12 @@ public abstract class ClientEvent {
         }
 
         public static SessionUpdate of(RealtimeSession session) {
-            return new SessionUpdate(null, session);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static SessionUpdate of(String eventId, RealtimeSession session) {
-            return new SessionUpdate(eventId, session);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -54,13 +53,12 @@ public abstract class ClientEvent {
         }
 
         public static InputAudioBufferAppend of(String audio) {
-            return new InputAudioBufferAppend(null, audio);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static InputAudioBufferAppend of(String eventId, String audio) {
-            return new InputAudioBufferAppend(eventId, audio);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -76,13 +74,12 @@ public abstract class ClientEvent {
         }
 
         public static InputAudioBufferCommit of() {
-            return new InputAudioBufferCommit(null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static InputAudioBufferCommit of(String eventId) {
-            return new InputAudioBufferCommit(eventId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -98,13 +95,12 @@ public abstract class ClientEvent {
         }
 
         public static InputAudioBufferClear of() {
-            return new InputAudioBufferClear(null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static InputAudioBufferClear of(String eventId) {
-            return new InputAudioBufferClear(eventId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -115,6 +111,7 @@ public abstract class ClientEvent {
     public static class ConversationItemCreate extends BaseEvent {
 
         private String previousItemId;
+
         private Item item;
 
         private ConversationItemCreate(String eventId, String previousItemId, Item item) {
@@ -125,17 +122,16 @@ public abstract class ClientEvent {
         }
 
         public static ConversationItemCreate of(Item item) {
-            return new ConversationItemCreate(null, null, item);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ConversationItemCreate of(String previousItemId, Item item) {
-            return new ConversationItemCreate(null, previousItemId, item);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ConversationItemCreate of(String eventId, String previousItemId, Item item) {
-            return new ConversationItemCreate(eventId, previousItemId, item);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -154,13 +150,12 @@ public abstract class ClientEvent {
         }
 
         public static ConversationItemRetrieve of(String itemId) {
-            return new ConversationItemRetrieve(null, itemId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ConversationItemRetrieve of(String eventId, String itemId) {
-            return new ConversationItemRetrieve(eventId, itemId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -171,7 +166,9 @@ public abstract class ClientEvent {
     public static class ConversationItemTruncate extends BaseEvent {
 
         private String itemId;
+
         private Integer contentIndex;
+
         private Integer audioEndMs;
 
         private ConversationItemTruncate(String eventId, String itemId, Integer contentIndex, Integer audioEndMs) {
@@ -183,14 +180,12 @@ public abstract class ClientEvent {
         }
 
         public static ConversationItemTruncate of(String itemId, Integer contentIndex, Integer audioEndMs) {
-            return new ConversationItemTruncate(null, itemId, contentIndex, audioEndMs);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public static ConversationItemTruncate of(String eventId, String itemId, Integer contentIndex,
-                Integer audioEndMs) {
-            return new ConversationItemTruncate(eventId, itemId, contentIndex, audioEndMs);
+        public static ConversationItemTruncate of(String eventId, String itemId, Integer contentIndex, Integer audioEndMs) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -209,13 +204,12 @@ public abstract class ClientEvent {
         }
 
         public static ConversationItemDelete of(String itemId) {
-            return new ConversationItemDelete(null, itemId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ConversationItemDelete of(String eventId, String itemId) {
-            return new ConversationItemDelete(eventId, itemId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -234,13 +228,12 @@ public abstract class ClientEvent {
         }
 
         public static ResponseCreate of(RealtimeResponse response) {
-            return new ResponseCreate(null, response);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ResponseCreate of(String eventId, RealtimeResponse response) {
-            return new ResponseCreate(eventId, response);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -259,13 +252,12 @@ public abstract class ClientEvent {
         }
 
         public static ResponseCancel of(String responseId) {
-            return new ResponseCancel(null, responseId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ResponseCancel of(String eventId, String responseId) {
-            return new ResponseCancel(eventId, responseId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Getter
@@ -284,13 +276,11 @@ public abstract class ClientEvent {
         }
 
         public static TranscriptionSessionUpdate of(RealtimeTranscriptionSession session) {
-            return new TranscriptionSessionUpdate(null, session);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static TranscriptionSessionUpdate of(String eventId, RealtimeTranscriptionSession session) {
-            return new TranscriptionSessionUpdate(eventId, session);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

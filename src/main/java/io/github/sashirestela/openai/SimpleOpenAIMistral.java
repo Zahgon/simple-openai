@@ -18,7 +18,6 @@ import io.github.sashirestela.openai.support.Constant;
 import lombok.Builder;
 import lombok.NonNull;
 import lombok.experimental.SuperBuilder;
-
 import java.net.http.HttpClient;
 import java.util.HashMap;
 import java.util.Map;
@@ -28,10 +27,7 @@ import java.util.function.UnaryOperator;
 /**
  * The Mistral OpenAI provider which implements a subset of the standard services.
  */
-public class SimpleOpenAIMistral extends OpenAIProvider implements
-        ChatCompletionServices,
-        EmbeddingServices,
-        ModelServices {
+public class SimpleOpenAIMistral extends OpenAIProvider implements ChatCompletionServices, EmbeddingServices, ModelServices {
 
     /**
      * Constructor used to generate a builder.
@@ -47,31 +43,23 @@ public class SimpleOpenAIMistral extends OpenAIProvider implements
      * @param objectMapper  Provides Json conversions either to and from objects. Optional.
      */
     @Builder
-    public SimpleOpenAIMistral(@NonNull String apiKey, String baseUrl, HttpClient httpClient,
-            HttpClientAdapter clientAdapter, RetryConfig retryConfig, ObjectMapper objectMapper) {
-        super(MistralConfigurator.builder()
-                .apiKey(apiKey)
-                .baseUrl(baseUrl)
-                .httpClient(httpClient)
-                .clientAdapter(clientAdapter)
-                .retryConfig(retryConfig)
-                .objectMapper(objectMapper)
-                .build());
+    public SimpleOpenAIMistral(@NonNull String apiKey, String baseUrl, HttpClient httpClient, HttpClientAdapter clientAdapter, RetryConfig retryConfig, ObjectMapper objectMapper) {
+        super(MistralConfigurator.builder().apiKey(apiKey).baseUrl(baseUrl).httpClient(httpClient).clientAdapter(clientAdapter).retryConfig(retryConfig).objectMapper(objectMapper).build());
     }
 
     @Override
     public ChatCompletions chatCompletions() {
-        return getOrCreateService(OpenAI.ChatCompletions.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Embeddings embeddings() {
-        return getOrCreateService(OpenAI.Embeddings.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Models models() {
-        return getOrCreateService(OpenAI.Models.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuperBuilder
@@ -79,15 +67,7 @@ public class SimpleOpenAIMistral extends OpenAIProvider implements
 
         @Override
         public ClientConfig buildConfig() {
-            return ClientConfig.builder()
-                    .baseUrl(Optional.ofNullable(baseUrl).orElse(Constant.MISTRAL_BASE_URL))
-                    .headers(Map.of(Constant.AUTHORIZATION_HEADER, Constant.BEARER_AUTHORIZATION + apiKey))
-                    .httpClient(httpClient)
-                    .clientAdapter(clientAdapter)
-                    .retryConfig(retryConfig)
-                    .requestInterceptor(makeRequestInterceptor())
-                    .objectMapper(objectMapper)
-                    .build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private UnaryOperator<HttpRequestData> makeRequestInterceptor() {
@@ -103,21 +83,27 @@ public class SimpleOpenAIMistral extends OpenAIProvider implements
 
         private String makeNewBody(HttpRequestData request) {
             Map<String, String> mapRegexReplace = new HashMap<>();
-            mapRegexReplace.put(",\\s*\"stream_options\"\\s*:\\s*\\{[^{}]*\\}", "");  // Remove "stream_options"
-            mapRegexReplace.put(",?\\s*\"additionalProperties\"\\s*:\\s*false\\s*", "");  // Remove "additionalProperties"
-            mapRegexReplace.put(",?\\s*\"strict\"\\s*:\\s*true\\s*", "");  // Remove "strict"
-            mapRegexReplace.put(",\\s*,", ",");  // Replace double commas by one comma
-            mapRegexReplace.put(",\\s*}", "}");  // Replace trailing comma by closing brace
-            mapRegexReplace.put("\"index\"\\s*:\\s*null\\s*,\\s*", "");  // Remove "index: null"
-            mapRegexReplace.put(",\\s*\"refusal\"\\s*:\\s*null", "");  // Remove "refusal: null"
-            mapRegexReplace.put(",\\s*\"audio\"\\s*:\\s*null", "");  // Remove "audio: null"
+            // Remove "stream_options"
+            mapRegexReplace.put(",\\s*\"stream_options\"\\s*:\\s*\\{[^{}]*\\}", "");
+            // Remove "additionalProperties"
+            mapRegexReplace.put(",?\\s*\"additionalProperties\"\\s*:\\s*false\\s*", "");
+            // Remove "strict"
+            mapRegexReplace.put(",?\\s*\"strict\"\\s*:\\s*true\\s*", "");
+            // Replace double commas by one comma
+            mapRegexReplace.put(",\\s*,", ",");
+            // Replace trailing comma by closing brace
+            mapRegexReplace.put(",\\s*}", "}");
+            // Remove "index: null"
+            mapRegexReplace.put("\"index\"\\s*:\\s*null\\s*,\\s*", "");
+            // Remove "refusal: null"
+            mapRegexReplace.put(",\\s*\"refusal\"\\s*:\\s*null", "");
+            // Remove "audio: null"
+            mapRegexReplace.put(",\\s*\"audio\"\\s*:\\s*null", "");
             var body = (String) request.getBody();
             for (var entry : mapRegexReplace.entrySet()) {
                 body = body.replaceAll(entry.getKey(), entry.getValue());
             }
             return body;
         }
-
     }
-
 }
